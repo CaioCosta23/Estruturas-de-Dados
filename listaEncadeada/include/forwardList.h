@@ -32,15 +32,26 @@ unsigned short int forwardListEmpty(ForwardList *forwardList);
  * @brief Add an element in front of forward list;
  * 
  * @param forwardList Pointer to the Abstract Data Type represents structure that contains (update) information to the forward list;
+ * @param data Pointer to data will be added in forward list;
  */
-void forwardListPushFront(ForwardList *forwardList);
+void forwardListPushFront(ForwardList *forwardList, void *data);
 
 /**
  * @brief Add an element in last position of forward list;
  * 
  * @param forwardList Pointer to the Abstract Data Type represents structure that contains (update) information to the forward list;
+ * @param data Pointer to data will be added in forward list;
  */
-void forwardListPushBack(ForwardList *forwardList);
+void forwardListPushBack(ForwardList *forwardList, void *data);
+
+/**
+ * @brief Insert an data in specific position (by index) in forward list;
+ * 
+ * @param forwardList Pointer to the Abstract Data Type represents structure that contains (update) information to the forward list;
+ * @param data Pointer to data will be added in forward list;
+ * @param index Index of position where data will be added in forward list; 
+ */
+void fowardListInsert(ForwardList *forwardList, void *data, unsigned int index);
 
 /**
  * @brief Remove an element from first position of forward list;
