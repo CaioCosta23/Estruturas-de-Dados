@@ -13,9 +13,10 @@ Node *nodeConstruct();
 /**
  * @brief Get the value of node;
  * 
+ * @param node Pointer to the Abstract Data Type represents sructure that contains (update) information to the node;
  * @return void* Pointer to the Abstract Data Type represents sructure that contains (update) information to the node;
  */
-void *nodeGetValue();
+void *nodeGetValue(Node *node);
 
 /**
  * @brief Compare (values of) two nodes;
