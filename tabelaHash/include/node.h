@@ -5,10 +5,11 @@ typedef struct Node Node;
 
 /**
  * @brief Create (dynamically allocated memory for) a node array;
- * 
+ *
+ * @param data Data will be added at node; 
  * @return Node* Pointer to the Abstract Data Type represents structure that contains (inicialized) information to the node;
  */
-Node *nodeConstruct();
+Node *nodeConstruct(void *data);
 
 /**
  * @brief Get the value of node;
@@ -17,6 +18,14 @@ Node *nodeConstruct();
  * @return void* Pointer to data of node;
  */
 void *nodeGetValue(Node *node);
+
+/**
+ * @brief Get the pointer to the next node;
+ * 
+ * @param node Pointer to the Abstract Data Type represents structure that contains (update) information to the node;
+ * @return Node* Pointer to the Abstract Data Type represents structure that contains (update) information to the next node of current node;
+ */
+Node *getNodeNext(Node *node);
 
 /**
  * @brief Compare (values of) two nodes;
