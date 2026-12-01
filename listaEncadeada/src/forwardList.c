@@ -63,7 +63,7 @@ unsigned short int forwardListEmpty(ForwardList *forwardList) {
 void forwardListPushFront(ForwardList *forwardList, void *data, fptrFree freeFunction, fptrCompare compareFunction) {
     Node *node = NULL;
 
-    if (!(forwardListEmpty(forwardList))) {
+    if (forwardListEmpty(forwardList)) {
         forwardList->head = nodeConstruct(data, NULL, freeFunction, compareFunction);
     }else {
         node = nodeConstruct(data, forwardList->head, freeFunction, compareFunction);
