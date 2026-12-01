@@ -52,9 +52,9 @@ void forwardListPushBack(ForwardList *forwardList, void *data, fptrFree *freeFun
  * @param forwardList Pointer to the Abstract Data Type represents structure that contains (update) information to the forward list;
  * @param data Pointer to data will be added in forward list;
  * @param index Index of position where data will be added in forward list;
- * @param freeFunction pointer ('callback') to free (dynamically allocated in memory, of) node;
+ * @param freeFunction Function pointer ('callback') to free (dynamically allocated in memory, of) node;
  */
-void forwardListInsert(ForwardList *forwardList, void *data, unsigned int index, fptrFree *freeFunction);
+void forwardListInsert(ForwardList *forwardList, void *data, unsigned int index, fptrFree freeFunction);
 
 /**
  * @brief Remove an element from first position of forward list;
