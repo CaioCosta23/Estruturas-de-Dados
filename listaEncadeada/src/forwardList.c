@@ -6,8 +6,35 @@
 struct ForwardList {
     Node *head;
     unsigned int size;
-    //fptrCompare compare;
 };
+
+/**
+ * @brief Insert an node forward list;
+ * 
+ * @param currentNode 
+ * @param index 
+ * @param data 
+ * @param nextNode 
+ * @param freeFunction 
+ * @param compareFunction 
+ * @return Node* 
+ */
+static Node *recursiveInsertForwardList(Node *headNode, unsigned int index, void *data,  Node *nextNode, fptrFree freeFunction, fptrCompare compareFunction) {
+    if (index == 0)
+        return nodeConstruct(data, nextNode, freeFunction, compareFunction);
+
+    if (headNode == NULL)
+        return NULL;
+        
+    Node *newNextNode;
+
+    newNextNode = recursiveInsertForwardList(nextNode, (index - 1), data, nodeGetNext(nextNode), freeFunction, compareFunction);
+    
+    nodeDestroy(headNode);
+
+    return nodeConstruct(nodeGetValue(headNode), newNextNode,nodeGetFunctionPointerFree(headNode), nodeGetFunctionPointerCompare(headNode));
+}
+
 
 ForwardList *forwardListConstruct() {
     ForwardList *forwardList = NULL;
@@ -66,18 +93,18 @@ void forwardListPushBack(ForwardList *forwardList, void *data, fptrFree freeFunc
 }
 
 void forwardListInsert(ForwardList *forwardList, void *data, unsigned int index, fptrFree freeFunction, fptrCompare compareFunction) {
-    Node *currentNode, *newNode;
-    unsigned int count = 0;
+    if (index == 0) {
+        forwardListPushFront(forwardList, data, freeFunction, compareFunction);
+    }else if (index == (forwardList->size - 1)) {
+        forwardListPushBack(forwardList, data, freeFunction, compareFunction);
+    } else {
 
-    currentNode = forwardList->head;
+        Node *currentNode;
+        unsigned int count = 0;
 
-    while (count < (index - 1)) {
-        currentNode = nodeGetNext(currentNode);
+        currentNode = forwardList->head;
+        forwardList->head = recursiveInsertForwardList(currentNode, index, data, nodeGetNext(currentNode), freeFunction, compareFunction);
     }
-    // Recomendada a abordagem funcional (recursão!);
-    // Falta a lógica para conectar o ponteiro do nó anterior ao novo nó criado no meio da lista;
-    newNode = nodeConstruct(data, nodeGetNext(currentNode), freeFunction, compareFunction);
-    
 }
 
 void forwardListPopFront(ForwardList *forwardList) {
@@ -127,6 +154,7 @@ void forwardListUnique(ForwardList *forwardList) {
         while(1) {
             if (nodeCompare(insideLoopNode, currentNode)) {
                 forwardListPopFromIndex(forwardList, count);
+                break;
             }
             count++;
         }
