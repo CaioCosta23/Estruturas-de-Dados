@@ -2,7 +2,7 @@
 #define _NODE_H_
 
 typedef void (*fptrFree)(void*);
-//typedef unsigned short int (*fptrCompare)(void*, void*);
+typedef unsigned short int (*fptrCompare)(void*, void*);
 
 typedef struct Node Node;
 
@@ -12,9 +12,10 @@ typedef struct Node Node;
  * @param data Data will be added at node; 
  * @param next Next (pointer to) node;
  * @param freeFunction Function pointer ('callback') to free (dynamically allocated in memory, of) node;
+ * @param compareFunction Function pointer ('callback') to compare two nodes
  * @return Node* Pointer to the Abstract Data Type represents structure that contains (inicialized) information to the node;
  */
-Node *nodeConstruct(void *data, Node *next, fptrFree freeFunction);
+Node *nodeConstruct(void *data, Node *next, fptrFree freeFunction, fptrCompare compareFunction);
 
 /**
  * @brief Get the value of node;
@@ -41,6 +42,14 @@ Node *nodeGetNext(Node *node);
 fptrFree nodeGetFunctionPointerFree(Node *node);
 
 /**
+ * @brief Get Ponter to function to compare data of two nodes;
+ * 
+ * @param node Pointer to the Abstract Data Type represents structure that contains (update) information to the node;
+ * @return fptrCompare Function Pointer to Function pointer ('callback') to compare two nodes;
+ */
+fptrCompare nodeGetFunctionPointerCompare(Node *node);
+
+/**
  * @brief Compare (values of) two nodes;
  * 
  * @param node1 Pointer to the Abstract Data Type represents structure that contains (update) information to the first node to be compare with second node;
@@ -48,7 +57,7 @@ fptrFree nodeGetFunctionPointerFree(Node *node);
  * @param compare Pointer function ('callback') to the function to compare (values of) two nodes; 
  * @return int 1 if (the value of) first node is greater then (value of) second node or, -1 if (the value of) second node is greater then (value of) first node or, 0 if (value of) first and second node was equals;
  */
-int nodeCompare(Node *node1, Node *node2, int (*compare)(void*, void*));
+int nodeCompare(Node *node1, Node *node2);
 
 /**
  * @brief Destroy (dynamically free/desalloc memory of) node;
