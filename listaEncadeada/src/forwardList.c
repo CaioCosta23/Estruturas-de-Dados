@@ -3,14 +3,10 @@
 
 #include "../include/forwardList.h"
 
-//typedef unsigned int (*fptrCompare)(void*, void*);
-typedef void (*fptrFree)(void*);
-
 struct ForwardList {
     Node *head;
     unsigned int size;
     //fptrCompare compare;
-    fptrFree destroy;
 };
 
 ForwardList *forwardListConstruct() {
@@ -25,7 +21,6 @@ ForwardList *forwardListConstruct() {
 
     forwardList->head = NULL;
     forwardList->size = 0;
-    forwardList->destroy = NULL;
 
     return forwardList;
 }
@@ -38,65 +33,138 @@ unsigned short int forwardListEmpty(ForwardList *forwardList) {
     return forwardList->size == 0;
 }
 
-/**
- * @brief Add an element in front of forward list;
- * 
- * @param forwardList Pointer to the Abstract Data Type represents structure that contains (update) information to the forward list;
- */
-void forwardListPushFront(ForwardList *forwardList);
+void forwardListPushFront(ForwardList *forwardList, void *data, fptrFree freeFunction, fptrCompare compareFunction) {
+    Node *node = NULL;
 
-/**
- * @brief Add an element in last position of forward list;
- * 
- * @param forwardList Pointer to the Abstract Data Type represents structure that contains (update) information to the forward list;
- */
-void forwardListPushBack(ForwardList *forwardList);
+    if (!(forwardListEmpty(forwardList))) {
+        forwardList->head = nodeConstruct(data, NULL, freeFunction, compareFunction);
+    }else {
+        node = nodeConstruct(data, forwardList->head, freeFunction, compareFunction);
+        forwardList->head = node;
+    }
+    forwardList->size++;
+}
 
-/**
- * @brief Remove an element from first position of forward list;
- * 
- * @param forwardList Pointer to the Abstract Data Type represents structure that contains (update) information to the forward list;
- */
-void forwardListPopFront(ForwardList *forwardList);
+void forwardListPushBack(ForwardList *forwardList, void *data, fptrFree freeFunction, fptrCompare compareFunction) {
+    Node *newNode = NULL;
 
-/**
- * @brief Remove an element from last position of forward list;
- * 
- * @param forwardList Pointer to the Abstract Data Type represents structure that contains (update) information to the forward list;
- */
-void forwardListPopBack(ForwardList *forwardList);
+    newNode = nodeConstruct(data, NULL, freeFunction, compareFunction);
 
-/**
- * @brief Remove an element from position in the index of forward list;
- * 
- * @param forwardList Pointer to the Abstract Data Type represents structure that contains (update) information to the forward list;
- * @param index Index of forward list where the element will be removed;
- */
-void forwardListPopFromIndex(ForwardList *forwardList, unsigned int index);
+    if (forwardListEmpty(forwardList)) {
+        forwardList->head = newNode;
+    }else {
+        Node *currentNode;
 
-/**
- * @brief Remove duplicated elements in the forward list;
- * 
- * @param forwardList Pointer to the Abstract Data Type represents structure that contains (update) information to the forward list;
- */
-void forwardListUnique(ForwardList *forwardList);
+        currentNode = forwardList->head;
 
-/**
- * @brief Get an node of forward list;
- * 
- * @param forwardList Pointer to the Abstract Data Type represents structure that contains (update) information to the forward list;
- * @param index Index of node in forward list;
- * @return Node* Pointer to the Abstract Data Type represents structure that contains (update) information to the forward list;
- */
-Node *forwardListGetNode(ForwardList *forwardList, unsigned int index);
+        while(currentNode != NULL) {
+            currentNode = getNodeNext(currentNode);
+        }
+        currentNode = newNode;
+    }
+    forwardList->size++;
+}
 
-/**
- * @brief Copy (all elements of) forward list;
- * 
- * @param forwardList Pointer to the Abstract Data Type represents structure that contains (update) information to the forward list;
- * @return ForwardList* Pointer to the Abstract Data Type represents structure that contains (update) information to the forward list copied;
- */
-ForwardList *forwardListCopy(ForwardList *forwardList);
+void forwardListInsert(ForwardList *forwardList, void *data, unsigned int index, fptrFree freeFunction, fptrCompare compareFunction) {
+    Node *currentNode, *newNode;
+    unsigned int count = 0;
+
+    currentNode = forwardList->head;
+
+    while (count < (index - 1)) {
+        currentNode = nodeGetNext(currentNode);
+    }
+    // Recomendada a abordagem funcional (recursão!);
+    // Falta a lógica para conectar o ponteiro do nó anterior ao novo nó criado no meio da lista;
+    newNode = nodeConstruct(data, nodeGetNext(currentNode), freeFunction, compareFunction);
+    
+}
+
+void forwardListPopFront(ForwardList *forwardList) {
+    Node *deleteNode;
+
+    deleteNode = forwardList->head;
+    forwardList->head = getNextNode(forwardList->head);
+    nodeDestroy(deleteNode);
+}
+
+void forwardListPopBack(ForwardList *forwardList) {
+    Node *currentNode, *nextNode;
+
+    currentNode = forwardList->head;
+    nextNode = getNodeNext(currentNode);
+
+    while(nextNode != NULL) {
+        currentNode = getNodeNext(currentNode);
+    }
+    nodeDestroy(currentNode);
+}
+
+void forwardListPopFromIndex(ForwardList *forwardList, unsigned int index) {
+    Node *currentNode, *nextNode;
+    unsigned int count = 0;
+
+    currentNode = forwardList->head;
+
+    while (count < index){
+        currentNode = nodeGetNext(currentNode);
+    }
+    // Ainda precisa terminar;
+    nextNode = nodeGetNext(currentNode);
+    
+}
+
+void forwardListUnique(ForwardList *forwardList) {
+    Node *currentNode, *insideLoopNode;
+    unsigned int count;
+
+    currentNode = forwardList->head;
+
+    while(currentNode != NULL) {
+        insideLoopNode = nodeGetNext(currentNode);
+        count = 0;
+
+        while(1) {
+            if (nodeCompare(insideLoopNode, currentNode)) {
+                forwardListPopFromIndex(forwardList, count);
+            }
+            count++;
+        }
+        currentNode = nodeGetNext(currentNode);
+    }
+}
+
+Node *forwardListGetNode(ForwardList *forwardList, unsigned int index) {
+    unsigned int count = 0;
+
+    Node *currentNode;
+
+    currentNode = forwardList->head;
+
+    while(count <= index) {
+        currentNode = getNodeNext(currentNode);
+        count++;
+    }
+    return currentNode;
+}
+
+ForwardList *forwardListCopy(ForwardList *forwardList) {
+    ForwardList *forwardListCopy;
+    Node *currentNode, *auxiliarNode;
+
+    forwardListCopy = forwardListConstruct();
+    currentNode = forwardList->head;
+    auxiliarNode = nodeConstruct(nodeGetValue(currentNode), nodeGetNext(currentNode), nodeGetFunctionPointerFree(currentNode), nodeGetFunctionPointerCompare);
+    forwardListCopy->head = auxiliarNode;
+    forwardListCopy->size++;
+
+    while(currentNode != NULL) {
+        currentNode = getNextNode(currentNode);
+        auxiliarNode = nodeConstruct(nodeGetValue(currentNode), nodeGetNext(currentNode), nodeGetFunctionPointerFree(currentNode), nodeGetFunctionPointerCompare);
+        forwardListCopy->size++;
+    }
+    return forwardListCopy;
+}
 
 /**
  * @brief Sort forward list in reverse order;
@@ -112,10 +180,21 @@ void forwardListReverse(ForwardList *fowardList);
  */
 void forwardListSort(ForwardList *forwardList);
 
-/**
- * @brief Create (dynamically desallocate memory for a) forward list;
- * 
- * @param forwardList Pointer to the Abstract Data Type represents structure that contains (update) information to the forward list;
- */
-void forwardListDestroy(ForwardList *forwardList);
+void forwardListDestroy(ForwardList *forwardList) {
+    if (forwardList != NULL) {
+        if (forwardList->head != NULL) {
+            Node *currentNode, *nextNode;
 
+            currentNode = forwardList->head;
+
+            while(currentNode != NULL) {
+                nextNode = nodeGetNext(currentNode);
+                nodeDestroy(currentNode);
+                currentNode = nextNode;
+            }
+        }
+        free(forwardList);
+
+        forwardList = NULL;
+    }
+}
