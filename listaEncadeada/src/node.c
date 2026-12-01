@@ -3,16 +3,14 @@
 
 #include "../include/node.h"
 
-//typedef int (*fptrCompare)(void*, void*);
-typedef void (*fptrFree)(void*);
-
 struct Node {
-    void *data, *next;
+    void *data;
+    Node *next;
     fptrFree destroy;
     //fptrCompare compare;
 };
 
-Node *nodeConstruct() {
+Node *nodeConstruct(void *data, Node *next, fptrFree freeFunction) {
     Node *node = NULL;
 
     node = (Node*)malloc(sizeof(Node));
@@ -22,9 +20,9 @@ Node *nodeConstruct() {
         exit(1);
     }
 
-    node->data = NULL;
-    node->next = NULL;
-    node->destroy = NULL;
+    node->data = data;
+    node->next = next;
+    node->destroy = freeFunction;
     //node->compare = NULL;
 
     return node;
@@ -32,6 +30,14 @@ Node *nodeConstruct() {
 
 void *nodeGetValue(Node *node) {
     return node->data;
+}
+
+Node *nodeGetNext(Node *node) {
+    return node->next;
+}
+
+fptrFree nodeGetFunctionPointerFree(Node *node) {
+    return node->destroy;
 }
 
 int nodeCompare(Node *node1, Node *node2, int (*compare)(void*, void*)) {
