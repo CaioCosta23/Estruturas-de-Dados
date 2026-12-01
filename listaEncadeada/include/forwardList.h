@@ -32,19 +32,21 @@ unsigned short int forwardListEmpty(ForwardList *forwardList);
  * @brief Add an element in front of forward list;
  * 
  * @param forwardList Pointer to the Abstract Data Type represents structure that contains (update) information to the forward list;
- * @param freeFunction pointer ('callback') to free (dynamically allocated in memory, of) node;
  * @param data Pointer to data will be added in forward list;
+ * @param freeFunction pointer ('callback') to free (dynamically allocated in memory, of) node;
+ * @param compareFunction Function pointer ('callback') to compare two nodes;
  */
-void forwardListPushFront(ForwardList *forwardList, void *data, fptrFree freeFunction);
+void forwardListPushFront(ForwardList *forwardList, void *data, fptrFree freeFunction, fptrCompare compareFunction);
 
 /**
  * @brief Add an element in last position of forward list;
  * 
  * @param forwardList Pointer to the Abstract Data Type represents structure that contains (update) information to the forward list;
- * @param freeFunction pointer ('callback') to free (dynamically allocated in memory, of) node;
  * @param data Pointer to data will be added in forward list;
+ * @param freeFunction pointer ('callback') to free (dynamically allocated in memory, of) node;
+ * @param compareFunction Function pointer ('callback') to compare two nodes;
  */
-void forwardListPushBack(ForwardList *forwardList, void *data, fptrFree *freeFunction);
+void forwardListPushBack(ForwardList *forwardList, void *data, fptrFree freeFunction, fptrCompare compareFunction);
 
 /**
  * @brief Insert an data in specific position (by index) in forward list;
@@ -53,8 +55,9 @@ void forwardListPushBack(ForwardList *forwardList, void *data, fptrFree *freeFun
  * @param data Pointer to data will be added in forward list;
  * @param index Index of position where data will be added in forward list;
  * @param freeFunction Function pointer ('callback') to free (dynamically allocated in memory, of) node;
+ * @param compareFunction Function pointer ('callback') to compare two nodes;
  */
-void forwardListInsert(ForwardList *forwardList, void *data, unsigned int index, fptrFree freeFunction);
+void forwardListInsert(ForwardList *forwardList, void *data, unsigned int index, fptrFree freeFunction, fptrCompare compareFunction);
 
 /**
  * @brief Remove an element from first position of forward list;
