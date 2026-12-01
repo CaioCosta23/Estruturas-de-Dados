@@ -7,10 +7,10 @@ struct Node {
     void *data;
     Node *next;
     fptrFree destroy;
-    //fptrCompare compare;
+    fptrCompare compare;
 };
 
-Node *nodeConstruct(void *data, Node *next, fptrFree freeFunction) {
+Node *nodeConstruct(void *data, Node *next, fptrFree freeFunction, fptrCompare compare) {
     Node *node = NULL;
 
     node = (Node*)malloc(sizeof(Node));
@@ -23,7 +23,7 @@ Node *nodeConstruct(void *data, Node *next, fptrFree freeFunction) {
     node->data = data;
     node->next = next;
     node->destroy = freeFunction;
-    //node->compare = NULL;
+    node->compare = compare;
 
     return node;
 }
@@ -40,8 +40,10 @@ fptrFree nodeGetFunctionPointerFree(Node *node) {
     return node->destroy;
 }
 
-int nodeCompare(Node *node1, Node *node2, int (*compare)(void*, void*)) {
-    return compare(node1->data, node2->data);
+int nodeCompare(Node *node1, Node *node2) {
+    // Qualquer uma das duas linhas poderia ser usada para comparação de valores dos nós;
+    return node1->compare(node1->data, node2->data);
+    // return node1->compare(node1->data, node2->data);
 }
 
 void nodeDestroy(Node *node) {
