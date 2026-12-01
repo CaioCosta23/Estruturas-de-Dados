@@ -1,15 +1,20 @@
 #ifndef _NODE_H_
 #define _NODE_H_
 
+typedef void (*fptrFree)(void*);
+//typedef unsigned short int (*fptrCompare)(void*, void*);
+
 typedef struct Node Node;
 
 /**
  * @brief Create (dynamically allocated memory for) a node array;
  *
  * @param data Data will be added at node; 
+ * @param next Next (pointer to) node;
+ * @param freeFunction Function pointer ('callback') to free (dynamically allocated in memory, of) node;
  * @return Node* Pointer to the Abstract Data Type represents structure that contains (inicialized) information to the node;
  */
-Node *nodeConstruct(void *data);
+Node *nodeConstruct(void *data, Node *next, fptrFree freeFunction);
 
 /**
  * @brief Get the value of node;
@@ -25,7 +30,15 @@ void *nodeGetValue(Node *node);
  * @param node Pointer to the Abstract Data Type represents structure that contains (update) information to the node;
  * @return Node* Pointer to the Abstract Data Type represents structure that contains (update) information to the next node of current node;
  */
-Node *getNodeNext(Node *node);
+Node *nodeGetNext(Node *node);
+
+/**
+ * @brief Get Ponter to function to free dynamically the memory of node;
+ * 
+ * @param node Pointer to the Abstract Data Type represents structure that contains (update) information to the node;
+ * @return fptrFree Function Pointer to Function pointer ('callback') to free (dynamically allocated in memory, of) node;
+ */
+fptrFree nodeGetFunctionPointerFree(Node *node);
 
 /**
  * @brief Compare (values of) two nodes;
