@@ -44,7 +44,7 @@ fptrFree nodeGetFunctionPointerFree(Node *node) {
     return node->destroy;
 }
 
-int nodeCompare(Node *node1, Node *node2) {
+short int nodeCompare(Node *node1, Node *node2) {
     // Qualquer uma das duas linhas poderia ser usada para comparação de valores dos nós;
     return node1->compare(node1->data, node2->data);
     // return node1->compare(node1->data, node2->data);
