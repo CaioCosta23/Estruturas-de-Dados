@@ -175,16 +175,25 @@ ForwardList *forwardListCopy(ForwardList *forwardList) {
         currentNode = nodeGetNext(currentNode);
         forwardListPushBack(forwardListCopy, nodeGetValue(currentNode), nodeGetFunctionPointerFree(currentNode), nodeGetFunctionPointerCompare(currentNode));
     }
-    
     return forwardListCopy;
 }
 
-/**
- * @brief Sort forward list in reverse order;
- * 
- * @param fowardList Pointer to the Abstract Data Type represents structure that contains (update) information to the forward list;
- */
-void forwardListReverse(ForwardList *fowardList);
+void forwardListReverse(ForwardList *forwardList) {
+    ForwardList *newForwardList;
+    Node *currentNode, *nodeCopy, *nodeSorted, *headNodeSorted;
+
+    newForwardList = forwardListConstruct();
+    currentNode = forwardList->head;
+    
+    forwardListPushFront(newForwardList, nodeGetValue(currentNode), nodeGetFunctionPointerFree(currentNode), nodeGetFunctionPointerCompare(currentNode));
+    
+    while(nodeGetNext(currentNode) != NULL) {
+        forwardListPushFront(newForwardList, nodeGetValue(currentNode), nodeGetFunctionPointerFree(currentNode), nodeGetFunctionPointerCompare(currentNode));
+        currentNode = nodeGetNext(currentNode);   
+    }
+    forwardListDestroy(forwardList);
+    forwardList = newForwardList;
+}
 
 /**
  * @brief Sort an forward list;
