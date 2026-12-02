@@ -162,6 +162,21 @@ Node *forwardListGetNode(ForwardList *forwardList, unsigned int index) {
     return currentNode;
 }
 
+void forwardListSwap(ForwardList *forwardList, unsigned int index1, unsigned int index2) {
+    Node *nodeIndex1, *nodeIndex2, *copyNodeIndex1, *copyNodeIndex2;
+
+    nodeIndex1 = forwardListGetNode(forwardList, index1);
+    nodeIndex2 = forwardListGetNode(forwardList, index2);
+
+    copyNodeIndex1 = nodeConstruct(nodeGetValue(nodeIndex1), NULL, nodeGetFunctionPointerFree(nodeIndex1), nodeGetFunctionPointerCompare(nodeIndex1));
+    copyNodeIndex2 = nodeConstruct(nodeGetValue(nodeIndex2), NULL, nodeGetFunctionPointerFree(nodeIndex2), nodeGetFunctionPointerCompare(nodeIndex2));
+
+    forwardListPopFromIndex(forwardList, index1);
+    forwardListInsert(forwardList, nodeGetValue(copyNodeIndex2), index2, nodeGetFunctionPointerFree(copyNodeIndex2), nodeGetFunctionPointerCompare(copyNodeIndex2));
+    forwardListPopFromIndex(forwardList, index2);
+    forwardListInsert(forwardList, nodeGetValue(copyNodeIndex1), index2, nodeGetFunctionPointerFree(copyNodeIndex1), nodeGetFunctionPointerCompare(copyNodeIndex1));
+}
+
 ForwardList *forwardListCopy(ForwardList *forwardList) {
     ForwardList *forwardListCopy;
     Node *nodeCopy, *currentNode;
