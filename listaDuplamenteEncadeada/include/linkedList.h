@@ -103,7 +103,7 @@ Node *linkedListGetNode(LinkedList *linkedList, unsigned int index);
  * @param linkedList Pointer to the Abstract Data Type represents structure that contains (update) information to the linked list;
  * @return LinkedList* Pointer to the Abstract Data Type represents structure that contains (update) information to the linked list copied;
  */
-LinkedList *LlnkedListCopy(LinkedList *linkedList);
+LinkedList *linkedListCopy(LinkedList *linkedList);
 
 /**
  * @brief Sort linked list in reverse order;
