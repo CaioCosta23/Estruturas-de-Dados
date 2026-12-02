@@ -98,6 +98,15 @@ void forwardListUnique(ForwardList *forwardList);
 Node *forwardListGetNode(ForwardList *forwardList, unsigned int index);
 
 /**
+ * @brief Swap positions of two nodes of differents index;
+ * 
+ * @param forwardList Pointer to the Abstract Data Type represents structure that contains (update) information to the forward list;
+ * @param index1 Index of first node will be swapped with other node;
+ * @param index2 Index of second node will be swapped with other node;
+ */
+void forwardListSwap(ForwardList *forwardList, unsigned int index1, unsigned int index2);
+
+/**
  * @brief Copy (all elements of) forward list;
  * 
  * @param forwardList Pointer to the Abstract Data Type represents structure that contains (update) information to the forward list;
