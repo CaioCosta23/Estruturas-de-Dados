@@ -62,10 +62,9 @@ fptrCompare nodeGetFunctionPointerCompare(Node *node);
  * 
  * @param node1 Pointer to the Abstract Data Type represents structure that contains (update) information to the first node to be compare with second node;
  * @param node2 Pointer to the Abstract Data Type represents structure that contains (update) information to the second node to be compare with first node;
- * @param compare Pointer function ('callback') to the function to compare (values of) two nodes; 
- * @return int 1 if (the value of) first node is greater then (value of) second node or, -1 if (the value of) second node is greater then (value of) first node or, 0 if (value of) first and second node was equals;
+ * @return short int 1 if (the value of) first node is greater then (value of) second node or, -1 if (the value of) second node is greater then (value of) first node or, 0 if (value of) first and second node was equals;
  */
-int nodeCompare(Node *node1, Node *node2);
+short int nodeCompare(Node *node1, Node *node2);
 
 /**
  * @brief Destroy (dynamically free/desalloc memory of) node;
