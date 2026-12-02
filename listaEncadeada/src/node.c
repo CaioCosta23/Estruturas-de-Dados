@@ -36,6 +36,10 @@ Node *nodeGetNext(Node *node) {
     return node->next;
 }
 
+void nodeSetNext(Node *node, Node *newNext) {
+    node->next = newNext;
+}
+
 fptrFree nodeGetFunctionPointerFree(Node *node) {
     return node->destroy;
 }
