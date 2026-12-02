@@ -108,9 +108,9 @@ ForwardList *forwardListCopy(ForwardList *forwardList);
 /**
  * @brief Sort forward list in reverse order;
  * 
- * @param fowardList Pointer to the Abstract Data Type represents structure that contains (update) information to the forward list;
+ * @param forwardList Pointer to the Abstract Data Type represents structure that contains (update) information to the forward list;
  */
-void forwardListReverse(ForwardList *fowardList);
+void forwardListReverse(ForwardList *forwardList);
 
 /**
  * @brief Sort an forward list;
