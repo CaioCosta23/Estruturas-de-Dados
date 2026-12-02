@@ -34,6 +34,14 @@ void *nodeGetValue(Node *node);
 Node *nodeGetNext(Node *node);
 
 /**
+ * @brief Set the next node of current node for a new pointer (to other node);
+ * 
+ * @param node Pointer to the Abstract Data Type represents structure that contains (update) information to the node;
+ * @param newNext Pointer to the Abstract Data Type represents structure that contains (update) information to the new node to represents the next node f current Node;
+ */
+void nodeSetNext(Node *node, Node *newNext);
+
+/**
  * @brief Get Ponter to function to free dynamically the memory of node;
  * 
  * @param node Pointer to the Abstract Data Type represents structure that contains (update) information to the node;
