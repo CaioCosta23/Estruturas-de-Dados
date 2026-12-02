@@ -215,7 +215,29 @@ void forwardListReverse(ForwardList *forwardList) {
  * 
  * @param forwardList Pointer to the Abstract Data Type represents structure that contains (update) information to the forward list;
  */
-void forwardListSort(ForwardList *forwardList);
+void forwardListSort(ForwardList *forwardList) {
+    Node *currentNodeLoop1, *currentNodeLoop2;
+    unsigned int indexLoop1, indexLoop2;
+
+    currentNodeLoop1 = forwardList->head;
+
+    indexLoop1 = 0;
+
+    while(nodeGetNext(currentNodeLoop1) != NULL) {
+        currentNodeLoop2 = nodeGetNext(forwardList->head);
+        indexLoop2 = 0;
+
+        while(nodeGetNext(currentNodeLoop2)) {
+            if (nodeCompare(forwardListGetNode(forwardList, indexLoop1), forwardListGetNode(forwardList, indexLoop2)) == 1) {
+                forwardListSwap(forwardList, indexLoop1, indexLoop2);
+            }
+            currentNodeLoop2 = nodeGetNext(currentNodeLoop2);
+            indexLoop2++;
+        }
+        currentNodeLoop1 = nodeGetNext(currentNodeLoop1);
+        indexLoop1++;
+    }
+}
 
 void forwardListDestroy(ForwardList *forwardList) {
     if (forwardList != NULL) {
