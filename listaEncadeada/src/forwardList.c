@@ -56,8 +56,8 @@ void forwardListPushBack(ForwardList *forwardList, void *data, fptrFree freeFunc
 
         currentNode = forwardList->head;
 
-        while(nodGentNext(currentNode) != NULL) {
-            currentNode = getNodeNext(currentNode);
+        while(nodeGentNext(currentNode) != NULL) {
+            currentNode = nodeGetNext(currentNode);
         }
         nodeSetNext(currentNode, newNode);
     }
@@ -67,16 +67,15 @@ void forwardListPushBack(ForwardList *forwardList, void *data, fptrFree freeFunc
 void forwardListInsert(ForwardList *forwardList, void *data, unsigned int index, fptrFree freeFunction, fptrCompare compareFunction) {
     if (index == 0) {
         forwardListPushFront(forwardList, data, freeFunction, compareFunction);
-    }else if (index == (forwardList->size - 1)) {
+    }else if (index == (forwardList->size)) {
         forwardListPushBack(forwardList, data, freeFunction, compareFunction);
-    } else {
-
+    }else {
         Node *currentNode, *newNode;
         unsigned int count = 0;
 
         currentNode = forwardList->head;
 
-        while(count < index) {
+        while(count < (index - 1)) {
             currentNode = nodeGetNext(currentNode);
             count++;
         }
@@ -84,67 +83,80 @@ void forwardListInsert(ForwardList *forwardList, void *data, unsigned int index,
 
         nodeSetNext(currentNode, newNode);
     }
+    forwardList->size;
 }
 
 void forwardListPopFront(ForwardList *forwardList) {
-    Node *deleteNode;
+    if (!(forwardListEmpty(forwardList))) {
+        Node *deleteNode;
 
-    deleteNode = forwardList->head;
-    forwardList->head = getNextNode(forwardList->head);
-    forwardList->size--;
+        deleteNode = forwardList->head;
+        forwardList->head = nodeGetNext(forwardList->head);
+        forwardList->size--;
 
-    nodeDestroy(deleteNode);
+        nodeDestroy(deleteNode);
+
+        forwardList->size--;
+    }
 }
 
 void forwardListPopBack(ForwardList *forwardList) {
-    Node *currentNode;
+    if (!(forwardListEmpty(forwardList))) {
+        Node *currentNode;
 
-    currentNode = forwardList->head;
+        currentNode = forwardList->head;
 
-    while(nodeGetNext(currentNode) != NULL) {
-        currentNode = getNodeNext(currentNode);
+        while(nodeGetNext(currentNode) != NULL) {
+            currentNode = nodeGetNext(currentNode);
+        }
+        nodeDestroy(currentNode);
+
+        forwardList->size--;
     }
-    nodeDestroy(currentNode);
-
-    forwardList->size--;
 }
 
 void forwardListPopFromIndex(ForwardList *forwardList, unsigned int index) {
-    Node *currentNode, *newNextNode;
-    unsigned int count = 0;
+    if ((!forwardListEmpty(forwardList))) {
+        Node *currentNode, *newNextNode;
+        unsigned int count = 0;
 
-    currentNode = forwardList->head;
+        currentNode = forwardList->head;
 
-    while (count < index){
-        currentNode = nodeGetNext(currentNode);
-        count++;
+        while (count < (index - 1)){
+            currentNode = nodeGetNext(currentNode);
+            count++;
+        }
+        newNextNode = nodeGetNext(nodeGetNext(currentNode));
+        
+        nodeDestroy(nodeGetNext(currentNode));
+        nodeSetNext(currentNode, newNextNode);
+
+        forwardList->size--;
     }
-    newNextNode = nodeGetNext(nodeGetNext(currentNode));
-    
-    nodeDestroy(nodeGetNext(currentNode));
-    nodeSetNext(currentNode, newNextNode);
 }
 
 void forwardListUnique(ForwardList *forwardList) {
-    Node *currentNode, *insideLoopNode;
-    unsigned int count;
-    const short int EQUALS = 0;
+    if (!(forwardListEmpty(forwardList))) {
+        Node *currentNode, *insideLoopNode;
+        unsigned int count;
+        const short int EQUALS = 0;
 
-    currentNode = forwardList->head;
+        currentNode = forwardList->head;
 
-    while(nodeGetNext(currentNode) != NULL) {
-        insideLoopNode = nodeGetNext(currentNode);
-        count = 0;
+        while(nodeGetNext(currentNode) != NULL) {
+            insideLoopNode = nodeGetNext(currentNode);
+            count = 0;
 
-        while(nodeGetNext(insideLoopNode) != NULL) {
-            if (nodeCompare(insideLoopNode, currentNode) == EQUALS) {
-                forwardListPopFromIndex(forwardList, count);
-                break;
+            while(nodeGetNext(insideLoopNode) != NULL) {
+                if (nodeCompare(insideLoopNode, currentNode) == EQUALS) {
+                    forwardListPopFromIndex(forwardList, count);
+                    break;
+                }
+                insideLoopNode = nodeGetNext(insideLoopNode);
+                count++;
             }
-            insideLoopNode = nodeGetNext(insideLoopNode);
-            count++;
+            currentNode = nodeGetNext(currentNode);
         }
-        currentNode = nodeGetNext(currentNode);
     }
 }
 
@@ -156,7 +168,7 @@ Node *forwardListGetNode(ForwardList *forwardList, unsigned int index) {
     currentNode = forwardList->head;
 
     while(count <= index) {
-        currentNode = getNodeNext(currentNode);
+        currentNode = nodeGetNext(currentNode);
         count++;
     }
     return currentNode;
