@@ -104,8 +104,10 @@ void forwardListPopBack(ForwardList *forwardList) {
     }else {
         Node *currentNode;
         unsigned int count = 0;
+
         currentNode = forwardList->head;
 
+        // Para no penúltimo nó da lista para usar-mos como referência o próximo nó dele (que seria o último e "setar" o próximo do novo último nó como NULL)
         while(count < (forwardList->size - 2)) {
             currentNode = nodeGetNext(currentNode);
             count++;
@@ -127,7 +129,8 @@ void forwardListPopFromIndex(ForwardList *forwardList, unsigned int index) {
 
         currentNode = forwardList->head;
 
-        while (count < index - 1){
+        // Para no nó anterior ao do indicado para ligar o próximo nó do indicado ao anterior do mesmo;
+        while (count < (index - 1)){
             currentNode = nodeGetNext(currentNode);
             count++;
         }
@@ -156,9 +159,11 @@ void forwardListUnique(ForwardList *forwardList) {
 
             while(insideLoopNode != NULL) {
                 if (nodeCompare(insideLoopNode, currentNode) == EQUALS) {
+                    // Registra o próximo nó valido e retif=ra o que é repetido;
                     insideLoopNode = nodeGetNext(insideLoopNode);
                     forwardListPopFromIndex(forwardList, insideCount);
 
+                    // Evita que se pule par um nó depois do próximo nó válido;
                     continue;
                 }
 
@@ -261,26 +266,14 @@ void forwardListReverse(ForwardList *forwardList) {
  * @param forwardList Pointer to the Abstract Data Type represents structure that contains (update) information to the forward list;
  */
 void forwardListSort(ForwardList *forwardList) {
-    Node *currentNodeLoop1, *currentNodeLoop2;
-    unsigned int indexLoop1, indexLoop2;
+    unsigned int l1, l2;
+    const unsigned short int LISTA1MAIOR = 1;
 
-    currentNodeLoop1 = forwardList->head;
-
-    indexLoop1 = 0;
-
-    while(nodeGetNext(currentNodeLoop1) != NULL) {
-        currentNodeLoop2 = nodeGetNext(forwardList->head);
-        indexLoop2 = indexLoop1 + 1;
-
-        while(nodeGetNext(currentNodeLoop2) != NULL) {
-            if (nodeCompare(forwardListGetNode(forwardList, indexLoop1), forwardListGetNode(forwardList, indexLoop2)) == 1) {
-                forwardListSwap(forwardList, indexLoop1, indexLoop2);
-            }
-            currentNodeLoop2 = nodeGetNext(currentNodeLoop2);
-            indexLoop2++;
+    for(l1 = 0; l1 < (forwardList->size - 1); l1++) {
+        for(l2 = l1 + 1; l2 < forwardList->size; l2++) {
+            if (nodeCompare(forwardListGetNode(forwardList, l1), forwardListGetNode(forwardList, l2)) == LISTA1MAIOR)
+                forwardListSwap(forwardList, l1, l2);
         }
-        currentNodeLoop1 = nodeGetNext(currentNodeLoop1);
-        indexLoop1++;
     }
 }
 
