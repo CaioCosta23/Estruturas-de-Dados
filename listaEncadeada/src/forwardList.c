@@ -188,36 +188,37 @@ void forwardListSwap(ForwardList *forwardList, unsigned int index1, unsigned int
     Node *nextNodeIndex1, *nextNodeIndex2, *nodeIndex1, *nodeIndex2, *nodeAuxiliar;
     Node *previousNodeIndex1 = NULL, *previousNodeIndex2 = NULL;
 
+    // Regurlariza qualquer caso de nós que são vizinhos um do outro;
+    if (index1 > index2) {
+        unsigned int auxiliar;
+
+        auxiliar = index1;
+        index1 = index2;
+        index2 = auxiliar;
+    }
+
     nodeIndex1 = forwardListGetNode(forwardList, index1);
     nodeIndex2 = forwardListGetNode(forwardList, index2);
     
-    if (index1 > 0)
-        previousNodeIndex1 = forwardListGetNode(forwardList, (index1 - 1));
-    if (index2 > 0)
-        previousNodeIndex2 = forwardListGetNode(forwardList, (index2 - 1));
+    previousNodeIndex1 = forwardListGetNode(forwardList, (index1 - 1));
+    previousNodeIndex2 = forwardListGetNode(forwardList, (index2 - 1));
 
     nextNodeIndex1 = nodeGetNext(forwardListGetNode(forwardList, index1));
     nextNodeIndex2 = nodeGetNext(forwardListGetNode(forwardList, index2));
 
-    // Trata o caso dos nós serem vizinhos (pela implementação opaca dos nós, devemeos manipular os ponteiros e não os valores);
-    if (((index1 - index2) == 1) || ((index1 - index2) == -1)) {
+    if (previousNodeIndex1 != NULL)
         nodeSetNext(previousNodeIndex1, nodeIndex2);
-        nodeSetNext(nodeIndex1, nextNodeIndex2);
+    else
+        forwardList->head = nodeIndex2;
+
+    // Trata o caso dos nós serem vizinhos (pela implementação opaca dos nós, devemeos manipular os ponteiros e não os valores);
+    if (index2 == (index1 + 1)) {
         nodeSetNext(nodeIndex2, nodeIndex1);
     }else {
-        if (previousNodeIndex1 != NULL)
-            nodeSetNext(previousNodeIndex1, nodeIndex2);
-        else
-            forwardList->head = nodeIndex2;
-
-        if (previousNodeIndex2 != NULL)
-            nodeSetNext(previousNodeIndex2, nodeIndex1);
-        else
-            forwardList->head = nodeIndex1;
-
-        nodeSetNext(nodeIndex1, nextNodeIndex2);
         nodeSetNext(nodeIndex2, nextNodeIndex1);
+        nodeSetNext(previousNodeIndex2, nodeIndex1);
     }
+    nodeSetNext(nodeIndex1, nextNodeIndex2);
 }
 
 ForwardList *forwardListCopy(ForwardList *forwardList) {
