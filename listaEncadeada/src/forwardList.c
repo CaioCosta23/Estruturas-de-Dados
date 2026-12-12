@@ -205,7 +205,9 @@ void forwardListSwap(ForwardList *forwardList, unsigned int index1, unsigned int
     nodeIndex1 = forwardListGetNode(forwardList, index1);
     nodeIndex2 = forwardListGetNode(forwardList, index2);
     
-    previousNodeIndex1 = forwardListGetNode(forwardList, (index1 - 1));
+    if (index1 > 0)
+        previousNodeIndex1 = forwardListGetNode(forwardList, (index1 - 1));
+
     previousNodeIndex2 = forwardListGetNode(forwardList, (index2 - 1));
 
     nextNodeIndex1 = nodeGetNext(forwardListGetNode(forwardList, index1));
@@ -244,10 +246,16 @@ ForwardList *forwardListCopy(ForwardList *forwardList) {
 }
 
 void forwardListReverse(ForwardList *forwardList) {
-    int ofl, rfl;
+    unsigned int ofl = 0, rfl = (forwardList->size - 1);
 
-    for(ofl = 0, rfl = (forwardList->size - 1); ofl < (forwardList->size / 2), rfl > (forwardList->size / 2); ofl++, rfl--) {
+     while(1){
+        if (ofl == (forwardList->size / 2))
+            break;
+            
         forwardListSwap(forwardList, ofl, rfl);
+
+        ofl++;
+        rfl--;
     }
 }
 
