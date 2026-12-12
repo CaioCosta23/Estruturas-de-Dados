@@ -159,7 +159,6 @@ void forwardListUnique(ForwardList *forwardList) {
             currentNode = nodeGetNext(currentNode);
             outCount++;
         }
-        forwardList->size--;
     }
 }
 
@@ -240,7 +239,7 @@ void forwardListSort(ForwardList *forwardList) {
 
     while(nodeGetNext(currentNodeLoop1) != NULL) {
         currentNodeLoop2 = nodeGetNext(forwardList->head);
-        indexLoop2 = 0;
+        indexLoop2 = indexLoop1 + 1;
 
         while(nodeGetNext(currentNodeLoop2)) {
             if (nodeCompare(forwardListGetNode(forwardList, indexLoop1), forwardListGetNode(forwardList, indexLoop2)) == 1) {
