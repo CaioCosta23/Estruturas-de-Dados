@@ -35,12 +35,12 @@ unsigned short int forwardListEmpty(ForwardList *forwardList) {
 void forwardListPushFront(ForwardList *forwardList, void *data, fptrFree freeFunction, fptrCompare compareFunction) {
     Node *node = NULL;
 
-    if (forwardListEmpty(forwardList)) {
-        forwardList->head = nodeConstruct(data, NULL, freeFunction, compareFunction);
-    }else {
-        node = nodeConstruct(data, forwardList->head, freeFunction, compareFunction);
-        forwardList->head = node;
-    }
+    node = nodeConstruct(data, NULL, freeFunction, compareFunction);
+
+    if (!(forwardListEmpty(forwardList)))
+        nodeSetNext(node, forwardList->head);
+
+    forwardList->head = node;
     forwardList->size++;
 }
 
@@ -148,15 +148,15 @@ void forwardListUnique(ForwardList *forwardList) {
             count = 0;
 
             while(nodeGetNext(insideLoopNode) != NULL) {
-                if (nodeCompare(insideLoopNode, currentNode) == EQUALS) {
+                if (nodeCompare(insideLoopNode, currentNode) == EQUALS)
                     forwardListPopFromIndex(forwardList, count);
-                    break;
-                }
+
                 insideLoopNode = nodeGetNext(insideLoopNode);
                 count++;
             }
             currentNode = nodeGetNext(currentNode);
         }
+        forwardList->size--;
     }
 }
 
