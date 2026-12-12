@@ -115,7 +115,7 @@ void forwardListPopBack(ForwardList *forwardList) {
         nodeDestroy(currentNode);
         currentNode = NULL;
     }
-        forwardList->size--;
+    forwardList->size--;
 }
 
 void forwardListPopFromIndex(ForwardList *forwardList, unsigned int index) {
@@ -125,11 +125,11 @@ void forwardListPopFromIndex(ForwardList *forwardList, unsigned int index) {
         forwardListPopBack(forwardList);
     }else {
         Node *currentNode, *newNextNode;
-        unsigned int count = 1;
+        unsigned int count = 0;
 
         currentNode = forwardList->head;
 
-        while (count < (index - 1)){
+        while (count < index){
             currentNode = nodeGetNext(currentNode);
             count++;
         }
@@ -156,7 +156,7 @@ void forwardListUnique(ForwardList *forwardList) {
             insideLoopNode = nodeGetNext(currentNode);
             insideCount = outCount + 1;
 
-            while(nodeGetNext(insideLoopNode) != NULL) {
+            while(insideLoopNode != NULL) {
                 if (nodeCompare(insideLoopNode, currentNode) == EQUALS) {
                     insideLoopNode = nodeGetNext(insideLoopNode);
                     forwardListPopFromIndex(forwardList, insideCount);
@@ -187,22 +187,26 @@ Node *forwardListGetNode(ForwardList *forwardList, unsigned int index) {
 }
 
 void forwardListSwap(ForwardList *forwardList, unsigned int index1, unsigned int index2) {
-    Node *nodeIndex1, *nodeIndex2, *copyNodeIndex1, *copyNodeIndex2;
+    Node *previousNodeIndex1, *previousNodeIndex2, *nextNodeIndex1, *nextNodeIndex2, *nodeIndex1, *nodeIndex2;
 
     nodeIndex1 = forwardListGetNode(forwardList, index1);
     nodeIndex2 = forwardListGetNode(forwardList, index2);
+    
+    previousNodeIndex1 = forwardListGetNode(forwardList, (index1 - 1));
+    previousNodeIndex2 = forwardListGetNode(forwardList, (index2 - 1));
 
-    copyNodeIndex1 = nodeConstruct(nodeGetValue(nodeIndex1), NULL, nodeGetFunctionPointerFree(nodeIndex1), nodeGetFunctionPointerCompare(nodeIndex1));
-    copyNodeIndex2 = nodeConstruct(nodeGetValue(nodeIndex2), NULL, nodeGetFunctionPointerFree(nodeIndex2), nodeGetFunctionPointerCompare(nodeIndex2));
+    nextNodeIndex1 = nodeGetNext(forwardListGetNode(forwardList, index1));
+    nextNodeIndex2 = nodeGetNext(forwardListGetNode(forwardList, index2));
 
-    forwardListPopFromIndex(forwardList, index1);
-    forwardListPopFromIndex(forwardList, index2);
+    nodeSetNext(previousNodeIndex1, nodeIndex2);
+    nodeSetNext(previousNodeIndex2, nodeIndex1);
 
-    forwardListInsert(forwardList, nodeGetValue(copyNodeIndex1), index2, nodeGetFunctionPointerFree(copyNodeIndex1), nodeGetFunctionPointerCompare(copyNodeIndex1));
-    forwardListInsert(forwardList, nodeGetValue(copyNodeIndex2), index1, nodeGetFunctionPointerFree(copyNodeIndex2), nodeGetFunctionPointerCompare(copyNodeIndex2));
+    nodeSetNext(nodeIndex1, nextNodeIndex2);
+    nodeSetNext(nodeIndex2, nextNodeIndex1);
 }
 
 ForwardList *forwardListCopy(ForwardList *forwardList) {
+    // Anotação: Devemos copiar o valor do dado e não o ponteiro! Essa função será revista e modificada.
     ForwardList *forwardListCopy;
     Node *nodeCopy, *currentNode;
 
