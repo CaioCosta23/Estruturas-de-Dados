@@ -56,7 +56,7 @@ void forwardListPushBack(ForwardList *forwardList, void *data, fptrFree freeFunc
 
         currentNode = forwardList->head;
 
-        while(nodeGettNext(currentNode) != NULL) {
+        while(nodeGetNext(currentNode) != NULL) {
             currentNode = nodeGetNext(currentNode);
         }
         nodeSetNext(currentNode, newNode);
@@ -95,22 +95,27 @@ void forwardListPopFront(ForwardList *forwardList) {
     forwardList->size--;
 
     nodeDestroy(deleteNode);
+    forwardList->head = NULL;
 }
 
 void forwardListPopBack(ForwardList *forwardList) {
-    Node *currentNode;
+    if (forwardList->size == 1) {
+        nodeDestroy(forwardList->head);
+        forwardList->head = NULL;
+    }else {
+        Node *currentNode;
+        currentNode = forwardList->head;
 
-    currentNode = forwardList->head;
+        while(1) {
+            if (nodeGetNext(currentNode) == NULL)
+                break;
 
-    while(1) {
-        if (nodeGetNext(currentNode) == NULL)
-            break;
-
-        currentNode = nodeGetNext(currentNode);
+            currentNode = nodeGetNext(currentNode);
+        }
+        nodeDestroy(currentNode);
+        currentNode = NULL;
     }
-    nodeDestroy(currentNode);
-
-    forwardList->size--;
+        forwardList->size--;
 }
 
 void forwardListPopFromIndex(ForwardList *forwardList, unsigned int index) {
