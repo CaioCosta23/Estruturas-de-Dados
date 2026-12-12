@@ -75,7 +75,7 @@ void forwardListInsert(ForwardList *forwardList, void *data, unsigned int index,
 
         currentNode = forwardList->head;
 
-        while(count < index) {
+        while(count < (index - 1)) {
             currentNode = nodeGetNext(currentNode);
             count++;
         }
@@ -122,7 +122,7 @@ void forwardListPopFromIndex(ForwardList *forwardList, unsigned int index) {
 
         currentNode = forwardList->head;
 
-        while (count < index){
+        while (count < (index - 1)){
             currentNode = nodeGetNext(currentNode);
             count++;
         }
@@ -136,25 +136,28 @@ void forwardListPopFromIndex(ForwardList *forwardList, unsigned int index) {
 }
 
 void forwardListUnique(ForwardList *forwardList) {
-    if (!(forwardListEmpty(forwardList))) {
+    if (forwardListSize(forwardList) > 2) {
         Node *currentNode, *insideLoopNode;
-        unsigned int count;
+        unsigned int outCount, insideCount;
         const short int EQUALS = 0;
 
         currentNode = forwardList->head;
 
+        outCount = 0;
+
         while(nodeGetNext(currentNode) != NULL) {
             insideLoopNode = nodeGetNext(currentNode);
-            count = 0;
+            insideCount = outCount + 1;
 
             while(nodeGetNext(insideLoopNode) != NULL) {
                 if (nodeCompare(insideLoopNode, currentNode) == EQUALS)
-                    forwardListPopFromIndex(forwardList, count);
+                    forwardListPopFromIndex(forwardList, insideCount);
 
                 insideLoopNode = nodeGetNext(insideLoopNode);
-                count++;
+                insideCount++;
             }
             currentNode = nodeGetNext(currentNode);
+            outCount++;
         }
         forwardList->size--;
     }
@@ -162,12 +165,11 @@ void forwardListUnique(ForwardList *forwardList) {
 
 Node *forwardListGetNode(ForwardList *forwardList, unsigned int index) {
     unsigned int count = 0;
-
     Node *currentNode;
 
     currentNode = forwardList->head;
 
-    while(count <= index) {
+    while(count < index) {
         currentNode = nodeGetNext(currentNode);
         count++;
     }
@@ -184,9 +186,10 @@ void forwardListSwap(ForwardList *forwardList, unsigned int index1, unsigned int
     copyNodeIndex2 = nodeConstruct(nodeGetValue(nodeIndex2), NULL, nodeGetFunctionPointerFree(nodeIndex2), nodeGetFunctionPointerCompare(nodeIndex2));
 
     forwardListPopFromIndex(forwardList, index1);
-    forwardListInsert(forwardList, nodeGetValue(copyNodeIndex2), index2, nodeGetFunctionPointerFree(copyNodeIndex2), nodeGetFunctionPointerCompare(copyNodeIndex2));
     forwardListPopFromIndex(forwardList, index2);
+
     forwardListInsert(forwardList, nodeGetValue(copyNodeIndex1), index2, nodeGetFunctionPointerFree(copyNodeIndex1), nodeGetFunctionPointerCompare(copyNodeIndex1));
+    forwardListInsert(forwardList, nodeGetValue(copyNodeIndex2), index1, nodeGetFunctionPointerFree(copyNodeIndex2), nodeGetFunctionPointerCompare(copyNodeIndex2));
 }
 
 ForwardList *forwardListCopy(ForwardList *forwardList) {
