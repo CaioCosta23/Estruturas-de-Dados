@@ -199,18 +199,25 @@ void forwardListSwap(ForwardList *forwardList, unsigned int index1, unsigned int
     nextNodeIndex1 = nodeGetNext(forwardListGetNode(forwardList, index1));
     nextNodeIndex2 = nodeGetNext(forwardListGetNode(forwardList, index2));
 
-    if (previousNodeIndex1 != NULL)
+    // Trata o caso dos nós serem vizinhos (pela implementação opaca dos nós, devemeos manipular os ponteiros e não os valores);
+    if (((index1 - index2) == 1) || ((index1 - index2) == -1)) {
         nodeSetNext(previousNodeIndex1, nodeIndex2);
-    else
-        forwardList->head = nodeIndex2;
+        nodeSetNext(nodeIndex1, nextNodeIndex2);
+        nodeSetNext(nodeIndex2, nodeIndex1);
+    }else {
+        if (previousNodeIndex1 != NULL)
+            nodeSetNext(previousNodeIndex1, nodeIndex2);
+        else
+            forwardList->head = nodeIndex2;
 
-    if (previousNodeIndex2 != NULL)
-        nodeSetNext(previousNodeIndex2, nodeIndex1);
-    else
-        forwardList->head = nodeIndex1;
+        if (previousNodeIndex2 != NULL)
+            nodeSetNext(previousNodeIndex2, nodeIndex1);
+        else
+            forwardList->head = nodeIndex1;
 
-    nodeSetNext(nodeIndex1, nextNodeIndex2);
-    nodeSetNext(nodeIndex2, nextNodeIndex1);
+        nodeSetNext(nodeIndex1, nextNodeIndex2);
+        nodeSetNext(nodeIndex2, nextNodeIndex1);
+    }
 }
 
 ForwardList *forwardListCopy(ForwardList *forwardList) {
