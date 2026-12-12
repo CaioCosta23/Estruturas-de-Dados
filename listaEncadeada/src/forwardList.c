@@ -126,7 +126,7 @@ void forwardListPopFromIndex(ForwardList *forwardList, unsigned int index) {
 
         currentNode = forwardList->head;
 
-        while (count < (index - 1)){
+        while (count < index - 1){
             currentNode = nodeGetNext(currentNode);
             count++;
         }
@@ -184,19 +184,24 @@ Node *forwardListGetNode(ForwardList *forwardList, unsigned int index) {
 }
 
 void forwardListSwap(ForwardList *forwardList, unsigned int index1, unsigned int index2) {
-    Node *previousNodeIndex1, *previousNodeIndex2, *nextNodeIndex1, *nextNodeIndex2, *nodeIndex1, *nodeIndex2;
+    Node *nextNodeIndex1, *nextNodeIndex2, *nodeIndex1, *nodeIndex2;
+    Node *previousNodeIndex1 = NULL, *previousNodeIndex2 = NULL;
 
     nodeIndex1 = forwardListGetNode(forwardList, index1);
     nodeIndex2 = forwardListGetNode(forwardList, index2);
     
-    previousNodeIndex1 = forwardListGetNode(forwardList, (index1 - 1));
-    previousNodeIndex2 = forwardListGetNode(forwardList, (index2 - 1));
+    if (index1 > 0)
+        previousNodeIndex1 = forwardListGetNode(forwardList, (index1 - 1));
+    if (index2 > 0)
+        previousNodeIndex2 = forwardListGetNode(forwardList, (index2 - 1));
+
+    if (previousNodeIndex1 != NULL)
+        nodeSetNext(previousNodeIndex1, nodeIndex2);
+    if (previousNodeIndex2 != NULL)
+        nodeSetNext(previousNodeIndex2, nodeIndex1);
 
     nextNodeIndex1 = nodeGetNext(forwardListGetNode(forwardList, index1));
     nextNodeIndex2 = nodeGetNext(forwardListGetNode(forwardList, index2));
-
-    nodeSetNext(previousNodeIndex1, nodeIndex2);
-    nodeSetNext(previousNodeIndex2, nodeIndex1);
 
     nodeSetNext(nodeIndex1, nextNodeIndex2);
     nodeSetNext(nodeIndex2, nextNodeIndex1);
