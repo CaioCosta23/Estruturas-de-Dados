@@ -244,35 +244,21 @@ ForwardList *forwardListCopy(ForwardList *forwardList) {
 }
 
 void forwardListReverse(ForwardList *forwardList) {
-    ForwardList *newForwardList;
-    Node *currentNode, *nodeCopy, *nodeSorted, *headNodeSorted;
+    int ofl, rfl;
 
-    newForwardList = forwardListConstruct();
-    currentNode = forwardList->head;
-    
-    forwardListPushFront(newForwardList, nodeGetValue(currentNode), nodeGetFunctionPointerFree(currentNode), nodeGetFunctionPointerCompare(currentNode));
-    
-    while(nodeGetNext(currentNode) != NULL) {
-        forwardListPushFront(newForwardList, nodeGetValue(currentNode), nodeGetFunctionPointerFree(currentNode), nodeGetFunctionPointerCompare(currentNode));
-        currentNode = nodeGetNext(currentNode);   
+    for(ofl = 0, rfl = (forwardList->size - 1); ofl < (forwardList->size / 2), rfl > (forwardList->size / 2); ofl++, rfl--) {
+        forwardListSwap(forwardList, ofl, rfl);
     }
-    forwardListDestroy(forwardList);
-    forwardList = newForwardList;
 }
 
-/**
- * @brief Sort an forward list;
- * 
- * @param forwardList Pointer to the Abstract Data Type represents structure that contains (update) information to the forward list;
- */
 void forwardListSort(ForwardList *forwardList) {
-    unsigned int l1, l2;
+    unsigned int fl1, fl2;
     const unsigned short int LISTA1MAIOR = 1;
 
-    for(l1 = 0; l1 < (forwardList->size - 1); l1++) {
-        for(l2 = l1 + 1; l2 < forwardList->size; l2++) {
-            if (nodeCompare(forwardListGetNode(forwardList, l1), forwardListGetNode(forwardList, l2)) == LISTA1MAIOR)
-                forwardListSwap(forwardList, l1, l2);
+    for(fl1 = 0; fl1 < (forwardList->size - 1); fl1++) {
+        for(fl2 = fl1 + 1; fl2 < forwardList->size; fl2++) {
+            if (nodeCompare(forwardListGetNode(forwardList, fl1), forwardListGetNode(forwardList, fl2)) == LISTA1MAIOR)
+                forwardListSwap(forwardList, fl1, fl2);
         }
     }
 }
