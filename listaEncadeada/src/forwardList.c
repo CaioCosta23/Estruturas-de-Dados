@@ -33,19 +33,19 @@ unsigned short int forwardListEmpty(ForwardList *forwardList) {
 }
 
 void forwardListPushFront(ForwardList *forwardList, void *data, fptrFree freeFunction, fptrCompare compareFunction) {
-    Node *node = NULL;
+    Node *newNode;
 
-    node = nodeConstruct(data, NULL, freeFunction, compareFunction);
+    newNode = nodeConstruct(data, NULL, freeFunction, compareFunction);
 
     if (!(forwardListEmpty(forwardList)))
-        nodeSetNext(node, forwardList->head);
+        nodeSetNext(newNode, forwardList->head);
 
-    forwardList->head = node;
+    forwardList->head = newNode;
     forwardList->size++;
 }
 
 void forwardListPushBack(ForwardList *forwardList, void *data, fptrFree freeFunction, fptrCompare compareFunction) {
-    Node *newNode = NULL;
+    Node *newNode;
 
     newNode = nodeConstruct(data, NULL, freeFunction, compareFunction);
 
@@ -75,7 +75,7 @@ void forwardListInsert(ForwardList *forwardList, void *data, unsigned int index,
 
         currentNode = forwardList->head;
 
-        while(count < (index - 1)) {
+        while(count < index) {
             currentNode = nodeGetNext(currentNode);
             count++;
         }
@@ -122,7 +122,7 @@ void forwardListPopFromIndex(ForwardList *forwardList, unsigned int index) {
 
         currentNode = forwardList->head;
 
-        while (count < (index - 1)){
+        while (count < index){
             currentNode = nodeGetNext(currentNode);
             count++;
         }
