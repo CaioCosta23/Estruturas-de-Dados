@@ -108,6 +108,7 @@ void forwardListPopBack(ForwardList *forwardList) {
 
         while(count < (forwardList->size - 2)) {
             currentNode = nodeGetNext(currentNode);
+            count++;
         }
         nodeDestroy(nodeGetNext(currentNode));
         nodeSetNext(currentNode, NULL);
@@ -184,7 +185,7 @@ Node *forwardListGetNode(ForwardList *forwardList, unsigned int index) {
 }
 
 void forwardListSwap(ForwardList *forwardList, unsigned int index1, unsigned int index2) {
-    Node *nextNodeIndex1, *nextNodeIndex2, *nodeIndex1, *nodeIndex2;
+    Node *nextNodeIndex1, *nextNodeIndex2, *nodeIndex1, *nodeIndex2, *nodeAuxiliar;
     Node *previousNodeIndex1 = NULL, *previousNodeIndex2 = NULL;
 
     nodeIndex1 = forwardListGetNode(forwardList, index1);
@@ -195,13 +196,18 @@ void forwardListSwap(ForwardList *forwardList, unsigned int index1, unsigned int
     if (index2 > 0)
         previousNodeIndex2 = forwardListGetNode(forwardList, (index2 - 1));
 
-    if (previousNodeIndex1 != NULL)
-        nodeSetNext(previousNodeIndex1, nodeIndex2);
-    if (previousNodeIndex2 != NULL)
-        nodeSetNext(previousNodeIndex2, nodeIndex1);
-
     nextNodeIndex1 = nodeGetNext(forwardListGetNode(forwardList, index1));
     nextNodeIndex2 = nodeGetNext(forwardListGetNode(forwardList, index2));
+
+    if (previousNodeIndex1 != NULL)
+        nodeSetNext(previousNodeIndex1, nodeIndex2);
+    else
+        forwardList->head = nodeIndex2;
+
+    if (previousNodeIndex2 != NULL)
+        nodeSetNext(previousNodeIndex2, nodeIndex1);
+    else
+        forwardList->head = nodeIndex1;
 
     nodeSetNext(nodeIndex1, nextNodeIndex2);
     nodeSetNext(nodeIndex2, nextNodeIndex1);
@@ -258,7 +264,7 @@ void forwardListSort(ForwardList *forwardList) {
         currentNodeLoop2 = nodeGetNext(forwardList->head);
         indexLoop2 = indexLoop1 + 1;
 
-        while(nodeGetNext(currentNodeLoop2)) {
+        while(nodeGetNext(currentNodeLoop2) != NULL) {
             if (nodeCompare(forwardListGetNode(forwardList, indexLoop1), forwardListGetNode(forwardList, indexLoop2)) == 1) {
                 forwardListSwap(forwardList, indexLoop1, indexLoop2);
             }
