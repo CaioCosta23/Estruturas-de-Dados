@@ -107,12 +107,12 @@ Node *forwardListGetNode(ForwardList *forwardList, unsigned int index);
 void forwardListSwap(ForwardList *forwardList, unsigned int index1, unsigned int index2);
 
 /**
- * @brief Copy (all elements of) forward list;
+ * @brief Clear an forward list (delete all elements);
  * 
  * @param forwardList Pointer to the Abstract Data Type represents structure that contains (update) information to the forward list;
  * @return ForwardList* Pointer to the Abstract Data Type represents structure that contains (update) information to the forward list copied;
  */
-ForwardList *forwardListCopy(ForwardList *forwardList);
+void forwardListClear(ForwardList *forwardList);
 
 /**
  * @brief Sort forward list in reverse order;
