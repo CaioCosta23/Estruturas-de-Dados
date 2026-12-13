@@ -8,6 +8,14 @@ struct ForwardList {
     unsigned int size;
 };
 
+/*
+ * ANOTAÇÃO:
+ *
+ * A função de "forwardListCopy()" (copiar - dados da - lista encadeada) foi removida elo fato de toda implementação ser opaca e envolver 
+ * somente ponteiros, fazendo com que a cópia dos dados em si não possa ser feita (sem quebrar a opacidade e manter a estrutura genérica). 
+ * Para isso, esse caso será tratado em outro arquivo, criando uma nova lista encadeada e copiando os dados para essa nova lista;
+*/
+
 ForwardList *forwardListConstruct() {
     ForwardList *forwardList = NULL;
 
@@ -190,7 +198,7 @@ Node *forwardListGetNode(ForwardList *forwardList, unsigned int index) {
 }
 
 void forwardListSwap(ForwardList *forwardList, unsigned int index1, unsigned int index2) {
-    Node *nextNodeIndex1, *nextNodeIndex2, *nodeIndex1, *nodeIndex2, *nodeAuxiliar;
+    Node *nextNodeIndex1, *nextNodeIndex2, *nodeIndex1, *nodeIndex2;
     Node *previousNodeIndex1 = NULL, *previousNodeIndex2 = NULL;
 
     // Regurlariza qualquer caso de nós que são vizinhos um do outro;
@@ -205,13 +213,15 @@ void forwardListSwap(ForwardList *forwardList, unsigned int index1, unsigned int
     nodeIndex1 = forwardListGetNode(forwardList, index1);
     nodeIndex2 = forwardListGetNode(forwardList, index2);
     
+    // Tatatmento de casos de possibilidade de obter "undeflow" em caso de nó ser o primeiro da lista;
     if (index1 > 0)
         previousNodeIndex1 = forwardListGetNode(forwardList, (index1 - 1));
 
-    previousNodeIndex2 = forwardListGetNode(forwardList, (index2 - 1));
+    if (index2 > 0)
+        previousNodeIndex2 = forwardListGetNode(forwardList, (index2 - 1));
 
-    nextNodeIndex1 = nodeGetNext(forwardListGetNode(forwardList, index1));
-    nextNodeIndex2 = nodeGetNext(forwardListGetNode(forwardList, index2));
+    nextNodeIndex1 = nodeGetNext(nodeIndex1);
+    nextNodeIndex2 = nodeGetNext(nodeIndex2);
 
     if (previousNodeIndex1 != NULL)
         nodeSetNext(previousNodeIndex1, nodeIndex2);
@@ -228,21 +238,10 @@ void forwardListSwap(ForwardList *forwardList, unsigned int index1, unsigned int
     nodeSetNext(nodeIndex1, nextNodeIndex2);
 }
 
-ForwardList *forwardListCopy(ForwardList *forwardList) {
-    // Anotação: Devemos copiar o valor do dado e não o ponteiro! Essa função será revista e modificada.
-    ForwardList *forwardListCopy;
-    Node *nodeCopy, *currentNode;
-
-    forwardListCopy = forwardListConstruct();
-    nodeCopy = nodeConstruct(nodeGetValue(forwardList->head), NULL, nodeGetFunctionPointerFree(forwardList->head), nodeGetFunctionPointerCompare(forwardList->head));
-    forwardListCopy->head = nodeCopy;
-    currentNode = forwardList->head;
-
-    while(nodeGetNext(currentNode) != NULL) {
-        currentNode = nodeGetNext(currentNode);
-        forwardListPushBack(forwardListCopy, nodeGetValue(currentNode), nodeGetFunctionPointerFree(currentNode), nodeGetFunctionPointerCompare(currentNode));
+void forwardListClear(ForwardList *forwardList) {
+    while(forwardList->size > 0) {
+        forwardListPopFront(forwardList);
     }
-    return forwardListCopy;
 }
 
 void forwardListReverse(ForwardList *forwardList) {
@@ -251,7 +250,7 @@ void forwardListReverse(ForwardList *forwardList) {
      while(1){
         if (ofl == (forwardList->size / 2))
             break;
-            
+
         forwardListSwap(forwardList, ofl, rfl);
 
         ofl++;
