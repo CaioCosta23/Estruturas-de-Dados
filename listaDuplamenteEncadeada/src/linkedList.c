@@ -161,19 +161,31 @@ Node *linkedListGetNode(LinkedList *linkedList, unsigned int index) {
     return currentNode;
 }
 
-/**
- * @brief Sort linked list in reverse order;
- * 
- * @param linkedList Pointer to the Abstract Data Type represents structure that contains (update) information to the linked list;
- */
-void linkedListReverse(LinkedList *linkedList);
+void linkedListReverse(LinkedList *linkedList) {
+    unsigned int oll = 0, rll = 0;
 
-/**
- * @brief Sort an linked list;
- * 
- * @param linkedList Pointer to the Abstract Data Type represents structure that contains (update) information to the linked list;
- */
-void linkedListSort(LinkedList *linkedList);
+    while(1) {
+        if (oll == (linkedList->size / 2))
+            break;
+
+        linkedListSwap(linkedList, oll, rll);
+
+        oll++;
+        rll--;
+    }
+}
+
+void linkedListSort(LinkedList *linkedList) {
+    unsigned int ll1, ll2;
+    const unsigned short int LIST1GREATER = 1;
+
+    for (ll1 = 0; ll1 < (linkedList - 1); ll1++) {
+        for(ll2 = (ll1 + 1); ll2 < linkedList->size; ll2++) {
+            if (nodeCompare(linkedListGetNode(linkedList, ll1), linkedListGetNode(linkedList, ll2)))
+                linkedListSwap(linkedList, ll1, ll2);
+        }
+    }
+}
 
 
 void linkedListDestroy(LinkedList *linkedList) {
