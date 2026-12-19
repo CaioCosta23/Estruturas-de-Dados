@@ -41,6 +41,14 @@ Node *nodeGetNext(Node *node) {
     return node->next;
 }
 
+void nodeSetPrevious(Node *node, Node *newPreviousNode) {
+    node->previous = newPreviousNode;
+}
+
+void nodeSetNext(Node *node, Node *newNextNode) {
+    node->next = newNextNode;
+}
+
 fptrFree nodeGetFunctionPointerFree(Node *node) {
     return node->destroy;
 }
@@ -48,7 +56,7 @@ fptrFree nodeGetFunctionPointerFree(Node *node) {
 int nodeCompare(Node *node1, Node *node2) {
     // Qualquer uma das duas linhas poderia ser usada para comparação de valores dos nós;
     return node1->compare(node1->data, node2->data);
-    // return node1->compare(node1->data, node2->data);
+    // return node2->compare(node1->data, node2->data);
 }
 
 void nodeDestroy(Node *node) {
