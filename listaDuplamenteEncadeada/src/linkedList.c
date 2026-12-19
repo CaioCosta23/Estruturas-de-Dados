@@ -71,7 +71,7 @@ void linkedListInsert(LinkedList *linkedList, void *data, unsigned int index, fp
 }
 
 void linkedListPopFront(LinkedList *linkedList) {
-    // à Fazer
+    // à Fazer;
 }
 
 
@@ -79,13 +79,9 @@ void linkedListPopBack(LinkedList *linkedList) {
     // à Fazer;
 }
 
-/**
- * @brief Remove an element from position in the index of linked list;
- * 
- * @param LinkedList Pointer to the Abstract Data Type represents structure that contains (update) information to the linked list;
- * @param index Index of linked list where the element will be removed;
- */
-void linkedListPopFromIndex(LinkedList *linkedList, unsigned int index);
+void linkedListPopFromIndex(LinkedList *linkedList, unsigned int index) {
+    // À fazer;
+}
 
 /**
  * @brief Remove duplicated elements in the linked list;
