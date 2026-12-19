@@ -98,6 +98,22 @@ void LinkedListUnique(LinkedList *linkedList);
 Node *linkedListGetNode(LinkedList *linkedList, unsigned int index);
 
 /**
+ * @brief Swap positions of two nodes of differents index;
+ * 
+ * @param linkedList Pointer to the Abstract Data Type represents structure that contains (update) information to the linked list;
+ * @param index1 Index of first node will be swapped with other node;
+ * @param index2 Index of second node will be swapped with other node;
+ */
+void linkedListSwap(LinkedList *linkedList , unsigned int index1, unsigned int index2);
+
+/**
+ * @brief Clear an double linked list (delete all elements);
+ * 
+ * @param linkedList Pointer to the Abstract Data Type represents structure that contains (update) information to the linked list;
+ */
+void linkedListClear(LinkedList *linkedList);
+
+/**
  * @brief Sort linked list in reverse order;
  * 
  * @param linkedList Pointer to the Abstract Data Type represents structure that contains (update) information to the linked list;
