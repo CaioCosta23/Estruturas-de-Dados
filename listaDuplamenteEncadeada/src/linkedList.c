@@ -1,0 +1,137 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+#include "linkedList.h"
+
+struct LinkedList {
+    Node *head, *last;
+    unsigned int size;
+};
+
+LinkedList *linkedListConstruct();
+
+unsigned int getLinkedListSize(LinkedList *linkedList) {
+    return linkedList->size;
+}
+
+unsigned short int linkedListEmpty(LinkedList *linkedList) {
+    return linkedList->size == 0;
+}
+
+void linkedListPushFront(LinkedList *linkedList, void *data, fptrFree freeFunction, fptrCompare compareFunction) {
+    Node *newNode;
+    
+    newNode = nodeConstruct(data, NULL, NULL, freeFunction, compareFunction);
+
+    if (!(linkedListEmpty(linkedList))) {
+        nodeSetPrevious(linkedList->head, newNode);
+        nodeSetNext(newNode, linkedList->head);
+    }else {
+        linkedList->last = newNode;
+    }
+    
+    linkedList->head = newNode;
+    linkedList->size++;
+}
+
+void linkedListPushBack(LinkedList *linkedList, void *data, fptrFree freeFunction, fptrCompare compareFunction) {
+     Node *newNode;
+
+    if (!(linkedListEmpty(linkedList))) {
+        nodeSetPrevious(newNode, linkedList->last);
+        nodeSetNext(linkedList->last, newNode);
+    }else {
+        linkedList->head = newNode;
+    }
+    linkedList->last = newNode;
+    linkedList->size++;
+}
+
+void linkedListInsert(LinkedList *linkedList, void *data, unsigned int index, fptrFree freeFunction, fptrCompare compareFunction) {
+    if (index == 0) {
+        linkedListPushFront(linkedList, data, freeFunction, compareFunction);
+    }else if (index == (linkedList->size)) {
+        linkedListPushBack(linkedList, data, freeFunction, compareFunction);
+    }else {
+        Node *currentNode, *newNode;
+        unsigned int count = 0;
+
+        currentNode = linkedListGetNode(linkedList, (index - 1));
+        newNode = nodeConstruct(data, currentNode, nodeGetNext(currentNode), freeFunction, compareFunction);
+        
+        nodeSetNext(currentNode, newNode);
+
+        // Recupera o antigo nó ao qual estava no índice e altera seu nó anterior para o nó novo que será adicionado;
+        currentNode = nodeGetNext(newNode);
+
+        nodSetPrevious(currentNode, newNode);
+
+        linkedList->size++;
+    }
+}
+
+void linkedListPopFront(LinkedList *linkedList) {
+    // à Fazer
+}
+
+
+void linkedListPopBack(LinkedList *linkedList) {
+    // à Fazer;
+}
+
+/**
+ * @brief Remove an element from position in the index of linked list;
+ * 
+ * @param LinkedList Pointer to the Abstract Data Type represents structure that contains (update) information to the linked list;
+ * @param index Index of linked list where the element will be removed;
+ */
+void linkedListPopFromIndex(LinkedList *linkedList, unsigned int index);
+
+/**
+ * @brief Remove duplicated elements in the linked list;
+ * 
+ * @param linkedList Pointer to the Abstract Data Type represents structure that contains (update) information to the linked list;
+ */
+void LinkedListUnique(LinkedList *LlnkedList);
+
+Node *linkedListGetNode(LinkedList *linkedList, unsigned int index) {
+    Node *currentNode;
+    unsigned int count = 0;
+
+    currentNode = linkedList->head;
+
+    while(count < index) {
+        currentNode = nodeGetNext(currentNode);
+        count++;
+    }
+    return currentNode;
+}
+
+/**
+ * @brief Copy (all elements of) linked list;
+ * 
+ * @param linkedList Pointer to the Abstract Data Type represents structure that contains (update) information to the linked list;
+ * @return LinkedList* Pointer to the Abstract Data Type represents structure that contains (update) information to the linked list copied;
+ */
+LinkedList *linkedListCopy(LinkedList *linkedList);
+
+/**
+ * @brief Sort linked list in reverse order;
+ * 
+ * @param linkedList Pointer to the Abstract Data Type represents structure that contains (update) information to the linked list;
+ */
+void linkedListReverse(LinkedList *linkedList);
+
+/**
+ * @brief Sort an linked list;
+ * 
+ * @param linkedList Pointer to the Abstract Data Type represents structure that contains (update) information to the linked list;
+ */
+void linkedListSort(LinkedList *linkedList);
+
+/**
+ * @brief Create (dynamically desallocate memory for a) linked list;
+ * 
+ * @param linkedList Pointer to the Abstract Data Type represents structure that contains (update) information to the linked list;
+ */
+void linkedListDestroy(LinkedList *linkedList);
