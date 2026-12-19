@@ -86,7 +86,7 @@ void linkedListPopFromIndex(LinkedList *linkedList, unsigned int index);
  * 
  * @param linkedList Pointer to the Abstract Data Type represents structure that contains (update) information to the linked list;
  */
-void LinkedListUnique(LinkedList *LlnkedList);
+void LinkedListUnique(LinkedList *linkedList);
 
 /**
  * @brief Get an node of linked list;
@@ -96,14 +96,6 @@ void LinkedListUnique(LinkedList *LlnkedList);
  * @return Node* Pointer to the Abstract Data Type represents structure that contains (update) information to the linked list;
  */
 Node *linkedListGetNode(LinkedList *linkedList, unsigned int index);
-
-/**
- * @brief Copy (all elements of) linked list;
- * 
- * @param linkedList Pointer to the Abstract Data Type represents structure that contains (update) information to the linked list;
- * @return LinkedList* Pointer to the Abstract Data Type represents structure that contains (update) information to the linked list copied;
- */
-LinkedList *linkedListCopy(LinkedList *linkedList);
 
 /**
  * @brief Sort linked list in reverse order;
