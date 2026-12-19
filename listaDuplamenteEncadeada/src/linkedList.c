@@ -120,8 +120,32 @@ void linkedListPopFromIndex(LinkedList *linkedList, unsigned int index) {
     }
 }
 
-void LinkedListUnique(LinkedList *LlnkedList) {
-    
+void LinkedListUnique(LinkedList *linkedList) {
+    Node *currentNode, *insideLoopNode;
+    unsigned int outCount, insideCount;
+    const short int EQUALS = 0;
+
+    currentNode = linkedList->head;
+    outCount = 0;
+
+    while(nodeGetNext(currentNode != NULL)) {
+        insideLoopNode = nodeGetNext(currentNode);
+        insideCount = outCount + 1;
+
+        while(insideLoopNode != NULL) {
+            if (nodeCompare(insideLoopNode, currentNode) == EQUALS) {
+                insideLoopNode = nodeGetNext(insideLoopNode);
+            
+                linkedListPopFromIndex(linkedList, insideCount);
+
+                continue;
+            }
+            insideLoopNode = nodeGetNext(insideLoopNode);
+            insideCount++;
+        }
+        currentNode = nodeGetNext(currentNode);
+        outCount++;
+    }
 }
 
 Node *linkedListGetNode(LinkedList *linkedList, unsigned int index) {
@@ -138,14 +162,6 @@ Node *linkedListGetNode(LinkedList *linkedList, unsigned int index) {
 }
 
 /**
- * @brief Copy (all elements of) linked list;
- * 
- * @param linkedList Pointer to the Abstract Data Type represents structure that contains (update) information to the linked list;
- * @return LinkedList* Pointer to the Abstract Data Type represents structure that contains (update) information to the linked list copied;
- */
-LinkedList *linkedListCopy(LinkedList *linkedList);
-
-/**
  * @brief Sort linked list in reverse order;
  * 
  * @param linkedList Pointer to the Abstract Data Type represents structure that contains (update) information to the linked list;
@@ -159,9 +175,24 @@ void linkedListReverse(LinkedList *linkedList);
  */
 void linkedListSort(LinkedList *linkedList);
 
-/**
- * @brief Create (dynamically desallocate memory for a) linked list;
- * 
- * @param linkedList Pointer to the Abstract Data Type represents structure that contains (update) information to the linked list;
- */
-void linkedListDestroy(LinkedList *linkedList);
+
+void linkedListDestroy(LinkedList *linkedList) {
+    if (linkedList != NULL) {
+        if (linkedList->head != NULL) {
+            Node *currentNode, *nextNode;
+
+            currentNode = linkedList->head;
+
+            while(currentNode != NULL) {
+                nextNode = nodeGetNext(currentNode);
+
+                nodeDestroy(currentNode);
+
+                currentNode = nextNode;
+            }
+        }
+        free(linkedList);
+
+        linkedList = NULL;
+    }
+}
