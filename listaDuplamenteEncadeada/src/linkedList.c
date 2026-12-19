@@ -71,24 +71,58 @@ void linkedListInsert(LinkedList *linkedList, void *data, unsigned int index, fp
 }
 
 void linkedListPopFront(LinkedList *linkedList) {
-    // à Fazer;
+    Node *deleteNode;
+
+    deleteNode = linkedList->head;
+    
+    if (linkedList->size == 1)
+        linkedList->last = nodeGetPrevious(linkedList->last);
+
+    linkedList->head = nodeGetNext(linkedList->head);
+    linkedList->size--;
+
+    nodeDestroy(deleteNode);
 }
 
 
 void linkedListPopBack(LinkedList *linkedList) {
-    // à Fazer;
+    Node *deleteNode;
+
+    deleteNode = linkedList->last;
+
+    if (linkedList->size == 1)
+        linkedList->head = nodeGetNext(linkedList->head);
+
+    linkedList->last = nodeGetPrevious(linkedList->last);
+    linkedList->size--;
+
+    nodeDestroy(deleteNode);
 }
 
 void linkedListPopFromIndex(LinkedList *linkedList, unsigned int index) {
-    // À fazer;
+    if (index == 0) {
+        linkedListPopFront(linkedList);
+    }else if (index == (linkedList->size - 1)) {
+        linkedListPopBack(linkedList);
+    }else {
+        Node *deleteNode, *currentNode;
+
+        deleteNode = linkedListGetNode(linkedList, index);
+
+        currentNode = nodeGetPrevious(deleteNode);
+        
+        nodeSetNext(currentNode, nodeGetNext(deleteNode));
+
+        currentNode = nodeGetNext(deleteNode);
+
+        nodeSetPrevious(currentNode, nodeGetPrevious(deleteNode));
+        nodeDestroy(deleteNode);
+    }
 }
 
-/**
- * @brief Remove duplicated elements in the linked list;
- * 
- * @param linkedList Pointer to the Abstract Data Type represents structure that contains (update) information to the linked list;
- */
-void LinkedListUnique(LinkedList *LlnkedList);
+void LinkedListUnique(LinkedList *LlnkedList) {
+    
+}
 
 Node *linkedListGetNode(LinkedList *linkedList, unsigned int index) {
     Node *currentNode;
