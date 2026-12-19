@@ -43,6 +43,22 @@ Node *nodeGetPrevious(Node *node);
 Node *nodeGetNext(Node *node);
 
 /**
+ * @brief Set de the pointer of previous node of curret node;
+ * 
+ * @param node Pointer to the Abstract Data Type represents structure that contains (update) information to the node;
+ * @param newPreviousNode Pointer to the Abstract Data Type represents structure that contains (update) information to the previous node of current node;
+ */
+void nodeSetPrevious(Node *node, Node *newPreviousNode);
+
+/**
+ * @brief Set de the pointer of next node of curret node;
+ * 
+ * @param node Pointer to the Abstract Data Type represents structure that contains (update) information to the node;
+ * @param newNextNode Pointer to the Abstract Data Type represents structure that contains (update) information to the next node of current node;
+ */
+void nodeSetNext(Node *node, Node *newNextNode);
+
+/**
  * @brief Get Ponter to function to free dynamically the memory of node;
  * 
  * @param node Pointer to the Abstract Data Type represents structure that contains (update) information to the node;
