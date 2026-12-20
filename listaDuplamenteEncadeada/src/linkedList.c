@@ -161,6 +161,51 @@ Node *linkedListGetNode(LinkedList *linkedList, unsigned int index) {
     return currentNode;
 }
 
+void linkedListSwap(LinkedList *linkedList, unsigned int index1, unsigned int index2) {
+    Node *nodeIndex1, *nodeIndex2;
+
+    if (index1 > index2) {
+        unsigned int auxiliar;
+
+        auxiliar = index1;
+        index1 = index2;
+        index2 = auxiliar;
+    }
+
+    nodeIndex1 = linkedListGetNode(linkedList, index1);
+    nodeIndex2 = linkedListGetNode(linkedList, index2);
+
+     if (nodeGetPrevious(nodeIndex1) != NULL)
+        nodeSetNext(nodeGetPrevious(nodeIndex1), nodeIndex2);
+    else
+        linkedList->head = nodeIndex2;
+
+    if (nodeGetNext(nodeIndex2) != NULL)
+        nodeSetPrevious(nodeGetNext(index2), nodeIndex1);
+    else
+        linkedList->last = nodeIndex1;
+
+    nodeSetNext(nodeIndex1, nodeGetNext(index2));
+
+    if (index2 == (index1 + 1)) {
+        nodeSetPrevious(nodeIndex2, nodeGetPrevious(nodeIndex1));
+        nodeSetNext(nodeIndex2, nodeIndex1);
+        nodeSetPrevious(nodeIndex1, nodeIndex2);
+    }else {
+        nodeSetNext(nodeGetPrevious(nodeIndex2), nodeIndex1);
+        nodeSetPrevious(nodeIndex2, nodeGetPrevious(nodeIndex1));
+        nodeSetPrevious(nodeIndex1, nodeGetNext(nodeIndex2));
+        nodeSetPrevious(nodeGetPrevious(nodeIndex1), nodeIndex2);
+        nodeSetNext(nodeIndex2, nodeGetPrevious(nodeIndex1));
+    }
+}
+
+void linkedListClear(LinkedList *linkedList) {
+    while(linkedList->size > 0) {
+        linkedListPopFront(linkedList);
+    }
+}
+
 void linkedListReverse(LinkedList *linkedList) {
     unsigned int oll = 0, rll = 0;
 
