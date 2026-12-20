@@ -11,7 +11,7 @@ struct ForwardList {
 /*
  * ANOTAÇÃO:
  *
- * A função de "forwardListCopy()" (copiar - dados da - lista encadeada) foi removida elo fato de toda implementação ser opaca e envolver 
+ * A função de "forwardListCopy()" (copiar - dados da - lista encadeada) foi removida pelo fato de toda implementação ser opaca e envolver 
  * somente ponteiros, fazendo com que a cópia dos dados em si não possa ser feita (sem quebrar a opacidade e manter a estrutura genérica). 
  * Para isso, esse caso será tratado em outro arquivo, criando uma nova lista encadeada e copiando os dados para essa nova lista;
 */
@@ -115,7 +115,7 @@ void forwardListPopBack(ForwardList *forwardList) {
 
         currentNode = forwardList->head;
 
-        // Para no penúltimo nó da lista para usar-mos como referência o próximo nó dele (que seria o último e "setar" o próximo do novo último nó como NULL)
+        // Para no penúltimo nó da lista para usar-mos como referência o próximo nó dele (que seria o último e "setar" o próximo do novo último nó como NULL);
         while(count < (forwardList->size - 2)) {
             currentNode = nodeGetNext(currentNode);
             count++;
@@ -213,7 +213,7 @@ void forwardListSwap(ForwardList *forwardList, unsigned int index1, unsigned int
     nodeIndex1 = forwardListGetNode(forwardList, index1);
     nodeIndex2 = forwardListGetNode(forwardList, index2);
     
-    // Tatatmento de casos de possibilidade de obter "undeflow" em caso de nó ser o primeiro da lista;
+    // Tratatmento de casos de possibilidade de obter "undeflow" em caso de nó ser o primeiro da lista;
     if (index1 > 0)
         previousNodeIndex1 = forwardListGetNode(forwardList, (index1 - 1));
 
