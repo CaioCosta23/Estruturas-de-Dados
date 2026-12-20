@@ -37,6 +37,8 @@ void linkedListPushFront(LinkedList *linkedList, void *data, fptrFree freeFuncti
 void linkedListPushBack(LinkedList *linkedList, void *data, fptrFree freeFunction, fptrCompare compareFunction) {
      Node *newNode;
 
+     newNode = nodeConstruct(data, NULL, NULL, freeFunction, compareFunction);
+
     if (!(linkedListEmpty(linkedList))) {
         nodeSetPrevious(newNode, linkedList->last);
         nodeSetNext(linkedList->last, newNode);
@@ -64,7 +66,7 @@ void linkedListInsert(LinkedList *linkedList, void *data, unsigned int index, fp
         // Recupera o antigo nó ao qual estava no índice e altera seu nó anterior para o nó novo que será adicionado;
         currentNode = nodeGetNext(newNode);
 
-        nodSetPrevious(currentNode, newNode);
+        nodeSetPrevious(currentNode, newNode);
 
         linkedList->size++;
     }
@@ -79,11 +81,11 @@ void linkedListPopFront(LinkedList *linkedList) {
         linkedList->last = nodeGetPrevious(linkedList->last);
 
     linkedList->head = nodeGetNext(linkedList->head);
+    nodeSetNext(linkedList->head, NULL);
     linkedList->size--;
 
     nodeDestroy(deleteNode);
 }
-
 
 void linkedListPopBack(LinkedList *linkedList) {
     Node *deleteNode;
@@ -93,7 +95,9 @@ void linkedListPopBack(LinkedList *linkedList) {
     if (linkedList->size == 1)
         linkedList->head = nodeGetNext(linkedList->head);
 
+
     linkedList->last = nodeGetPrevious(linkedList->last);
+    nodeSetNext(linkedList->last, NULL);
     linkedList->size--;
 
     nodeDestroy(deleteNode);
@@ -117,6 +121,8 @@ void linkedListPopFromIndex(LinkedList *linkedList, unsigned int index) {
 
         nodeSetPrevious(currentNode, nodeGetPrevious(deleteNode));
         nodeDestroy(deleteNode);
+
+        linkedList->size--;
     }
 }
 
@@ -172,6 +178,7 @@ void linkedListSwap(LinkedList *linkedList, unsigned int index1, unsigned int in
         index2 = auxiliar;
     }
 
+    // à Corigir;
     nodeIndex1 = linkedListGetNode(linkedList, index1);
     nodeIndex2 = linkedListGetNode(linkedList, index2);
 
@@ -207,7 +214,7 @@ void linkedListClear(LinkedList *linkedList) {
 }
 
 void linkedListReverse(LinkedList *linkedList) {
-    unsigned int oll = 0, rll = 0;
+    unsigned int oll = 0, rll = (linkedList->size - 1);
 
     while(1) {
         if (oll == (linkedList->size / 2))
@@ -224,14 +231,13 @@ void linkedListSort(LinkedList *linkedList) {
     unsigned int ll1, ll2;
     const unsigned short int LIST1GREATER = 1;
 
-    for (ll1 = 0; ll1 < (linkedList - 1); ll1++) {
+    for (ll1 = 0; ll1 < (linkedList->size - 1); ll1++) {
         for(ll2 = (ll1 + 1); ll2 < linkedList->size; ll2++) {
-            if (nodeCompare(linkedListGetNode(linkedList, ll1), linkedListGetNode(linkedList, ll2)))
+            if (nodeCompare(linkedListGetNode(linkedList, ll1), linkedListGetNode(linkedList, ll2)) == LIST1GREATER)
                 linkedListSwap(linkedList, ll1, ll2);
         }
     }
 }
-
 
 void linkedListDestroy(LinkedList *linkedList) {
     if (linkedList != NULL) {
