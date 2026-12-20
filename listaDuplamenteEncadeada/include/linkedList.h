@@ -86,7 +86,7 @@ void linkedListPopFromIndex(LinkedList *linkedList, unsigned int index);
  * 
  * @param linkedList Pointer to the Abstract Data Type represents structure that contains (update) information to the linked list;
  */
-void LinkedListUnique(LinkedList *linkedList);
+void linkedListUnique(LinkedList *linkedList);
 
 /**
  * @brief Get an node of linked list;
