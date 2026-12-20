@@ -134,7 +134,7 @@ void linkedListUnique(LinkedList *linkedList) {
     currentNode = linkedList->head;
     outCount = 0;
 
-    while(nodeGetNext(currentNode != NULL)) {
+    while(nodeGetNext(currentNode) != NULL) {
         insideLoopNode = nodeGetNext(currentNode);
         insideCount = outCount + 1;
 
