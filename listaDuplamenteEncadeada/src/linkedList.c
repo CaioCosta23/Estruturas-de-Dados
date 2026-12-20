@@ -77,11 +77,13 @@ void linkedListPopFront(LinkedList *linkedList) {
 
     deleteNode = linkedList->head;
     
-    if (linkedList->size == 1)
+    if (linkedList->size == 1) {
         linkedList->last = nodeGetPrevious(linkedList->last);
-
+        nodeSetNext(linkedList->last, NULL);
+    }
+    
     linkedList->head = nodeGetNext(linkedList->head);
-    nodeSetNext(linkedList->head, NULL);
+    nodeSetPrevious(linkedList->head, NULL);
     linkedList->size--;
 
     nodeDestroy(deleteNode);
@@ -92,9 +94,10 @@ void linkedListPopBack(LinkedList *linkedList) {
 
     deleteNode = linkedList->last;
 
-    if (linkedList->size == 1)
+    if (linkedList->size == 1) {
         linkedList->head = nodeGetNext(linkedList->head);
-
+        nodeSetPrevious(linkedList->head, NULL);
+    }
 
     linkedList->last = nodeGetPrevious(linkedList->last);
     nodeSetNext(linkedList->last, NULL);
@@ -126,7 +129,7 @@ void linkedListPopFromIndex(LinkedList *linkedList, unsigned int index) {
     }
 }
 
-void LinkedListUnique(LinkedList *linkedList) {
+void linkedListUnique(LinkedList *linkedList) {
     Node *currentNode, *insideLoopNode;
     unsigned int outCount, insideCount;
     const short int EQUALS = 0;
