@@ -8,7 +8,22 @@ struct LinkedList {
     unsigned int size;
 };
 
-LinkedList *linkedListConstruct();
+LinkedList *linkedListConstruct() {
+    LinkedList *linkedList = NULL;
+
+    linkedList = malloc(sizeof(LinkedList));
+
+    if (linkedList == NULL) {
+        printf("Error! Dynamically allocate of memory for double linked list fail.\n");
+        exit(1);
+    }
+
+    linkedList->head = NULL;
+    linkedList->last = NULL;
+    linkedList->size = NULL;
+
+    return linkedList;
+}
 
 unsigned int getLinkedListSize(LinkedList *linkedList) {
     return linkedList->size;
