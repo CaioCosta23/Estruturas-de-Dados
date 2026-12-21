@@ -185,29 +185,31 @@ void linkedListSwap(LinkedList *linkedList, unsigned int index1, unsigned int in
     nodeIndex1 = linkedListGetNode(linkedList, index1);
     nodeIndex2 = linkedListGetNode(linkedList, index2);
 
-     if (nodeGetPrevious(nodeIndex1) != NULL)
-        nodeSetNext(nodeGetPrevious(nodeIndex1), nodeIndex2);
-    else
-        linkedList->head = nodeIndex2;
+    nodeSetPrevious(nodeIndex1, nodeGetPrevious(nodeIndex2));
 
-    if (nodeGetNext(nodeIndex2) != NULL)
-        nodeSetPrevious(nodeGetNext(index2), nodeIndex1);
-    else
-        linkedList->last = nodeIndex1;
-
-    nodeSetNext(nodeIndex1, nodeGetNext(index2));
-
-    if (index2 == (index1 + 1)) {
-        nodeSetPrevious(nodeIndex2, nodeGetPrevious(nodeIndex1));
+     if (nodegetNext(nodeIndex1) == nodeIndex1) {
         nodeSetNext(nodeIndex2, nodeIndex1);
         nodeSetPrevious(nodeIndex1, nodeIndex2);
-    }else {
+        nodeSetNext(nodeIndex1, nodeGetNext(nodeIndex2));
+     }else {
+        nodeSetNext(nodeIndex2, nodeGetNext(nodeIndex1));
+        nodeSetPrevious(nodeIndex1, nodeGetPrevious(nodeIndex2));
+        nodeSetNext(nodeIndex1, nodeGetNext(nodeIndex2));
+        nodeSetPrevious(nodeGetNext(nodeIndex1), nodeIndex2);
+        nodeSetNext(nodeGetPrevous(nodeIndex2), nodeIndex1);
+     }
+
+     if (nodeGetPrevious(nodeIndex1) != NULL) {
         nodeSetNext(nodeGetPrevious(nodeIndex2), nodeIndex1);
-        nodeSetPrevious(nodeIndex2, nodeGetPrevious(nodeIndex1));
-        nodeSetPrevious(nodeIndex1, nodeGetNext(nodeIndex2));
-        nodeSetPrevious(nodeGetPrevious(nodeIndex1), nodeIndex2);
-        nodeSetNext(nodeIndex2, nodeGetPrevious(nodeIndex1));
-    }
+     }else {
+        linkedList->head = nodeIndex2;
+     }
+
+     if (nodGetNext(nodeIndex2) != NULL) {
+        nodeSetPrevious(nodeGetNext(nodeIndex2), nodeIndex1);
+     }else {
+        linkedList->last = nodeIndex1;
+     }
 }
 
 void linkedListClear(LinkedList *linkedList) {
