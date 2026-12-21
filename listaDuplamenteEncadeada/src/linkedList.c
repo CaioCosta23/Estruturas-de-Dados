@@ -20,7 +20,7 @@ LinkedList *linkedListConstruct() {
 
     linkedList->head = NULL;
     linkedList->last = NULL;
-    linkedList->size = NULL;
+    linkedList->size = 0;
 
     return linkedList;
 }
@@ -199,13 +199,13 @@ void linkedListSwap(LinkedList *linkedList, unsigned int index1, unsigned int in
     nodeIndex1 = linkedListGetNode(linkedList, index1);
     nodeIndex2 = linkedListGetNode(linkedList, index2);
     nodePrevious1 = nodeGetPrevious(nodeIndex1);
-    nodePrevious1 = nodeGetPrevious(nodeIndex2);
+    nodePrevious2 = nodeGetPrevious(nodeIndex2);
     nodeNext1 = nodeGetNext(nodeIndex1);
     nodeNext2 = nodeGetNext(nodeIndex2);
 
     nodeSetPrevious(nodeIndex1, nodePrevious2);
 
-     if (nodeNext1 == nodeIndex1) {
+     if (nodeNext1 == nodeIndex2) {
         nodeSetNext(nodeIndex2, nodeIndex1);
         nodeSetPrevious(nodeIndex1, nodeIndex2);
         nodeSetNext(nodeIndex1, nodeNext2);
@@ -218,7 +218,7 @@ void linkedListSwap(LinkedList *linkedList, unsigned int index1, unsigned int in
      }
 
      if (nodePrevious1 != NULL) {
-        nodeSetNext(nodePrevious2, nodeIndex1);
+        nodeSetNext(nodePrevious1, nodeIndex2);
      }else {
         linkedList->head = nodeIndex2;
      }
