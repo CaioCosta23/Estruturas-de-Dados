@@ -77,12 +77,13 @@ void linkedListPopFront(LinkedList *linkedList) {
 
     deleteNode = linkedList->head;
     
-    if (linkedList->size == 1)
-        nodeSetNext(linkedList->last, NULL);
-    
-    
-    linkedList->head = nodeGetNext(linkedList->head);
-    nodeSetPrevious(linkedList->head, NULL);
+    if (linkedList->size == 1) {
+        linkedList->head = NULL;
+        linkedList->last = NULL;
+    }else {
+        linkedList->head = nodeGetNext(linkedList->head);
+        nodeSetPrevious(linkedList->head, NULL);
+    }
     linkedList->size--;
 
     nodeDestroy(deleteNode);
@@ -93,11 +94,13 @@ void linkedListPopBack(LinkedList *linkedList) {
 
     deleteNode = linkedList->last;
 
-    if (linkedList->size == 1)
-        nodeSetPrevious(linkedList->head, NULL);
-
-    linkedList->last = nodeGetPrevious(linkedList->last);
-    nodeSetNext(linkedList->last, NULL);
+    if (linkedList->size == 1) {
+        linkedList->head = NULL;
+        linkedList->last = NULL;
+    } else {
+        linkedList->last = nodeGetPrevious(linkedList->last);
+        nodeSetNext(linkedList->last, NULL);
+    }
     linkedList->size--;
 
     nodeDestroy(deleteNode);
